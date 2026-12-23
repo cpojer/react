@@ -9,7 +9,7 @@ git clone git@github.com:react/react.git
 Next install dependencies:
 ```sh
 cd <react-repo>
-yarn install
+pnpm install
 ```
 
 # Build React and React DOM
@@ -21,7 +21,7 @@ To check out the latest version of React (built by CI from the `main` branch) ru
 cd <react-repo>
 
 cd scripts/release
-yarn install
+pnpm --filter react-release-script install --frozen-lockfile --ignore-scripts
 
 ./download-experimental-build.js --commit=main
 ```
@@ -30,7 +30,7 @@ yarn install
 If your DevTools change includes local changes to React (or if CI is down for some reason) you can also build from source:
 ```sh
 cd <react-repo>
-yarn build-for-devtools
+pnpm build-for-devtools
 ```
 
 # Testing your changes
@@ -42,13 +42,13 @@ First, run DevTools in DEV mode:
 ```sh
 cd <react-repo>
 cd packages/react-devtools-inline
-yarn start
+pnpm start
 ```
 Next, run the test shell:
 ```sh
 cd <react-repo>
 cd packages/react-devtools-shell
-yarn start
+pnpm start
 ```
 Now any changes you make to DevTools will automatically reload in the test app at http://localhost:8080
 
@@ -57,21 +57,21 @@ Some changes requiring testing in the browser extension (e.g. like "named hooks"
 ```sh
 cd <react-repo>
 cd packages/react-devtools-extensions
-yarn build:chrome:local && yarn test:chrome
+pnpm build:chrome:local && pnpm test:chrome
 ```
 This will launch a standalone version of Chrome with the locally built React DevTools pre-installed. If you are testing a specific URL, you can make your testing even faster by passing the `--url` argument to the test script:
 ```sh
-yarn build:chrome && yarn test:chrome --url=<url-to-test>
+pnpm build:chrome && pnpm test:chrome --url=<url-to-test>
 ```
 
 # Unit tests
 Core DevTools functionality is typically unit tested (see [here](https://github.com/react/react/tree/main/packages/react-devtools-shared/src/__tests__)). To run tests, you'll first need to build or download React and React DOM ([as explained above](#build-react-and-react-dom)) and then use the following NPM script:
 ```sh
-yarn test-build-devtools
+pnpm test-build-devtools
 ```
 You can connect tests to a debugger as well if you'd like by running:
 ```sh
-yarn debug-test-build-devtools
+pnpm test-build-devtools --debug
 ```
 
 # Finding the right first issue

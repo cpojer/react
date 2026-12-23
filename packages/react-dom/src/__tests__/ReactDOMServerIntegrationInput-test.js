@@ -11,7 +11,7 @@
 'use strict';
 
 const ReactDOMServerIntegrationUtils = require('./utils/ReactDOMServerIntegrationTestUtils');
-// Set by `yarn test-fire`.
+// Set by `pnpm test-fire`.
 const {disableInputAttributeSyncing} = require('shared/ReactFeatureFlags');
 
 let React;

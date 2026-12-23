@@ -617,7 +617,7 @@ function formatReplayCommand(
   return (
     'FUZZ_TEST_SEED=' +
     quote(seed) +
-    ' FLIGHT_FUZZ_CASES=1 yarn test ' +
+    ' FLIGHT_FUZZ_CASES=1 pnpm test ' +
     'ReactFlightFuzz' +
     (build ? ' --build' : '') +
     (releaseChannel === 'stable' ? ' --release-channel=stable' : '') +

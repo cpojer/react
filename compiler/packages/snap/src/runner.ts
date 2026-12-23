@@ -118,7 +118,7 @@ async function runTestCommand(opts: TestOptions): Promise<void> {
             );
           } else {
             try {
-              execSync('yarn build', {cwd: BABEL_PLUGIN_ROOT});
+              execSync('pnpm build', {cwd: BABEL_PLUGIN_ROOT});
               console.log('Built compiler successfully with tsup');
 
               // Determine which filter to use

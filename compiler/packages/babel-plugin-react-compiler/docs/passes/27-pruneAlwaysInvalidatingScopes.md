@@ -99,7 +99,7 @@ function Component(props) {
 }
 ```
 
-**After PruneAlwaysInvalidatingScopes** (from `yarn snap -p prune-scopes-whose-deps-invalidate-array.js -d`):
+**After PruneAlwaysInvalidatingScopes** (from `pnpm snap -p prune-scopes-whose-deps-invalidate-array.js -d`):
 ```
 <pruned> scope @0 [1:14] dependencies=[] declarations=[x$21_@0] reassignments=[] {
   [2] $20_@0 = Array []

@@ -3809,7 +3809,16 @@ describe('ReactDOMServerPartialHydration', () => {
       );
     }
 
-    const finalHTML = ReactDOMServer.renderToString(<App />);
+    // Outside www the boundary serializes an error. Long pnpm paths can
+    // push the escaped stack past the test runner's loop guard.
+    const stackTraceLimit = Error.stackTraceLimit;
+    let finalHTML;
+    try {
+      Error.stackTraceLimit = 10;
+      finalHTML = ReactDOMServer.renderToString(<App />);
+    } finally {
+      Error.stackTraceLimit = stackTraceLimit;
+    }
 
     const container = document.createElement('div');
     container.innerHTML = finalHTML;

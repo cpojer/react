@@ -27,13 +27,13 @@ Release Channels:
 
 Instructions:
 1. Parse channel from arguments (default: source)
-2. Map to yarn command:
-   - (default) → `yarn test --silent --no-watchman <pattern>`
-   - experimental → `yarn test -r=experimental --silent --no-watchman <pattern>`
-   - stable → `yarn test-stable --silent --no-watchman <pattern>`
-   - classic → `yarn test-classic --silent --no-watchman <pattern>`
-   - www → `yarn test-www --silent --no-watchman <pattern>`
-   - www variant false → `yarn test-www --variant=false --silent --no-watchman <pattern>`
+2. Map to pnpm command:
+   - (default) → `pnpm test --silent --no-watchman <pattern>`
+   - experimental → `pnpm test -r=experimental --silent --no-watchman <pattern>`
+   - stable → `pnpm test-stable --silent --no-watchman <pattern>`
+   - classic → `pnpm test-classic --silent --no-watchman <pattern>`
+   - www → `pnpm test-www --silent --no-watchman <pattern>`
+   - www variant false → `pnpm test-www --variant=false --silent --no-watchman <pattern>`
 3. Report test results and any failures
 
 Hard Rules:

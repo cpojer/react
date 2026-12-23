@@ -68,9 +68,7 @@ async function benchmarkRemoteMaster() {
 
   if (!commit || typeof commit !== 'string') {
     commit = await getMergeBaseFromLocalGitRepo(join(__dirname, '..', '..'));
-    console.log(
-      chalk.gray(`- Merge base commit ${chalk.white(commit.tostrS())}`)
-    );
+    console.log(chalk.gray(`- Merge base commit ${chalk.white(commit)}`));
   }
   await buildBenchmarkBundlesFromGitRepo(commit, skipBuild);
   return {

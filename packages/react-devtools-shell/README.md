@@ -8,7 +8,7 @@ The test harness can then be run as follows:
 ```sh
 cd packages/react-devtools-shell
 
-yarn start
+pnpm start
 ```
 
 Once you set both up, you can view the test harness with inlined devtools in browser at http://localhost:8080/

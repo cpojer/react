@@ -3,7 +3,7 @@
 'use strict';
 
 const archiver = require('archiver');
-const {execSync} = require('child_process');
+const {execFileSync} = require('child_process');
 const {readFileSync, writeFileSync, createWriteStream} = require('fs');
 const {copy, ensureDir, move, remove, pathExistsSync} = require('fs-extra');
 const {join, resolve, basename} = require('path');
@@ -57,9 +57,15 @@ const build = async (tempPath, manifestPath, envExtension = {}) => {
   const zipPath = join(tempPath, 'zip');
   const mergedEnv = {...process.env, ...envExtension};
 
-  const webpackPath = join(__dirname, 'node_modules', '.bin', 'webpack');
-  execSync(
-    `${webpackPath} --config webpack.config.js --output-path ${binPath}`,
+  execFileSync(
+    process.execPath,
+    [
+      require.resolve('webpack/bin/webpack.js'),
+      '--config',
+      'webpack.config.js',
+      '--output-path',
+      binPath,
+    ],
     {
       cwd: __dirname,
       env: mergedEnv,

@@ -185,7 +185,7 @@ function createError(message: string): Error {
 function ensureBuiltModules(): void {
   if (!fs.existsSync(BUILT_MODULES_DIR)) {
     throw createError(
-      'Missing build/oss-experimental. Run `yarn build-for-devtools` from ' +
+      'Missing build/oss-experimental. Run `pnpm build-for-devtools` from ' +
         'the repo root before running react-devtools-cdt-mcp E2E tests.'
     );
   }
@@ -382,7 +382,7 @@ function getChromeDevToolsBin(): string {
     });
   } catch (error) {
     throw createError(
-      'Missing chrome-devtools-mcp dependency. Run `yarn install` before ' +
+      'Missing chrome-devtools-mcp dependency. Run `pnpm install` before ' +
         'running react-devtools-cdt-mcp E2E tests.'
     );
   }

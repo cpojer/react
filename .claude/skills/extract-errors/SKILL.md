@@ -7,6 +7,6 @@ description: Use when adding new error messages to React, or seeing "unknown err
 
 ## Instructions
 
-1. Run `yarn extract-errors`
+1. Run `pnpm extract-errors`
 2. Report if any new errors need codes assigned
 3. Check if error codes are up to date

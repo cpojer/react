@@ -9,10 +9,9 @@
     "src"
   ],
   "scripts": {
-    "postinstall": "./scripts/link-react-compiler-runtime.sh && perl -p -i -e 's/react\\.element/react.transitional.element/' ../../node_modules/fbt/lib/FbtReactUtil.js && perl -p -i -e 's/didWarnAboutUsingAct = false;/didWarnAboutUsingAct = true;/' ../../node_modules/react-dom/cjs/react-dom-test-utils.development.js",
-    "build": "rimraf dist && concurrently -n snap,runtime \"tsc --build\" \"yarn --silent workspace react-compiler-runtime build\"",
+    "build": "rimraf dist && concurrently -n snap,runtime \"tsc --build\" \"pnpm --silent --filter react-compiler-runtime build\"",
     "snap": "node dist/main.js",
-    "test": "yarn build && node --test dist/__tests__/*.js",
+    "test": "pnpm build && node --test dist/__tests__/*.js",
     "prettier": "prettier --write 'src/**/*.ts'"
   },
   "repository": {
@@ -54,12 +53,7 @@
     "@types/node": "^18.7.18",
     "@typescript-eslint/eslint-plugin": "^7.4.0",
     "@typescript-eslint/parser": "^7.4.0",
-    "object-assign": "^4.1.1"
-  },
-  "resolutions": {
-    "./**/@babel/parser": "7.7.4",
-    "./**/@babel/types": "7.7.4",
-    "@babel/generator": "7.2.0",
-    "@babel/preset-flow": "7.22.5"
+    "object-assign": "^4.1.1",
+    "react-compiler-runtime": "workspace:*"
   }
 }

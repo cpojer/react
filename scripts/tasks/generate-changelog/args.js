@@ -9,7 +9,7 @@ const {isCommandAvailable} = require('./utils');
 function parseArgs(argv) {
   const parser = yargs(argv)
     .usage(
-      'Usage: yarn generate-changelog [--codex|--claude] [--debug] [--format <text|csv|json>] [<pkg@version> ...]'
+      'Usage: pnpm generate-changelog [--codex|--claude] [--debug] [--format <text|csv|json>] [<pkg@version> ...]'
     )
     .example(
       '$0 --codex eslint-plugin-react-hooks@7.0.1',

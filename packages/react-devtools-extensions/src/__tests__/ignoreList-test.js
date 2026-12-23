@@ -34,7 +34,7 @@ describe('ignoreList source map extension', () => {
 
   describe('for dev builds', () => {
     it('should not ignore list anything', async () => {
-      await exec('yarn build:chrome:local', {
+      await exec('pnpm build:chrome:local', {
         cwd: pathToExtensionsPackage,
       });
 
@@ -48,7 +48,7 @@ describe('ignoreList source map extension', () => {
 
   describe('for production builds', function () {
     it('should include every source', async () => {
-      await exec('yarn build:chrome', {cwd: pathToExtensionsPackage});
+      await exec('pnpm build:chrome', {cwd: pathToExtensionsPackage});
 
       const sourceMapJSON = readFileSync(pathToSourceMap);
       const sourceMap = JSON.parse(sourceMapJSON);

@@ -1,0 +1,17 @@
+packages:
+  - 'packages/*'
+  - 'packages/react-forgive/client'
+  - 'packages/react-forgive/server'
+
+nodeLinker: hoisted
+autoInstallPeers: false
+overrides:
+  '@babel/types': 7.26.3
+
+# The MCP server uses Puppeteer to launch Chrome.
+onlyBuiltDependencies:
+  - puppeteer@24.7.2
+
+# FBT fixtures use the experimental React element symbol.
+patchedDependencies:
+  fbt@1.0.2: patches/fbt@1.0.2.patch

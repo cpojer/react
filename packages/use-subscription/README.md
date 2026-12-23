@@ -7,8 +7,8 @@ React Hook for subscribing to external data sources.
 # Installation
 
 ```sh
-# Yarn
-yarn add use-subscription
+# pnpm
+pnpm add use-subscription
 
 # NPM
 npm install use-subscription

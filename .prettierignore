@@ -17,7 +17,7 @@ packages/react-devtools-shell/dist
 compiler/**/dist
 compiler/**/__tests__/fixtures/**/*.expect.md
 
-# contains invalid graphql`...` which results in a promise rejection error from `yarn prettier-all`.
+# contains invalid graphql`...` which results in a promise rejection error from `pnpm prettier-all`.
 compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/error.todo-kitchensink.js
 # contains invalid const reassignment; the fixture asserts the compiler diagnostic.
 compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/error.invalid-reassign-const.js

@@ -345,19 +345,19 @@ DevTools depends on local versions of several NPM packages<sup>1</sup> also in t
 ### Build from source
 To build dependencies from source, run the following command from the root of the repository:
 ```sh
-yarn build-for-devtools
+pnpm build-for-devtools
 ```
 ### Download from CI
 To use the latest build from CI, go to `scripts/release/` and run the following commands:
 ```sh
-yarn
+pnpm --filter react-release-script install --frozen-lockfile --ignore-scripts
 ./download-experimental-build.js --commit=main
 ```
 
 ## Build steps
 Once the above packages have been built or downloaded, you can watch for changes made to the source code and automatically rebuild by running:
 ```sh
-yarn start
+pnpm start
 ```
 
 To test package changes, refer to the [`react-devtools-shell` README](https://github.com/react/react/blob/main/packages/react-devtools-shell/README.md).

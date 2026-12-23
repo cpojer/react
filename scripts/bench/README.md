@@ -1,11 +1,15 @@
 # React Benchmarking
 
+Install the benchmark tools with `pnpm --filter react-benchmark install --frozen-lockfile`
+from `scripts/bench`. The remote checkout needs a pnpm lockfile for a fresh
+build. Use `--skip-build` with previously built bundles for older revisions.
+
 ## Commands
 
 In most cases, the only two commands you might want to use are:
 
-- `yarn start`
-- `yarn --cwd=../../ build react/index,react-dom/index --type=UMD_PROD && yarn start --skip-build`
+- `pnpm start`
+- `(cd ../.. && pnpm build react/index,react-dom/index --type=UMD_PROD) && pnpm start --skip-build`
 
 The first command will run benchmarks with all the default settings. A local and remote build will occur on React and ReactDOM UMD bundles, both local and remote repos will be run against all benchmarks.
 
@@ -15,27 +19,27 @@ The other commands are as follows:
 
 ```bash
 # will compare local repo vs remote merge base repo
-yarn start
+pnpm start
 
 # will compare local repo vs remote merge base repo
 # this can significantly improve bench times due to no build
-yarn start --skip-build
+pnpm start --skip-build
 
 # will only build and run local repo against benchmarks (no remote values will be shown)
-yarn start --local
+pnpm start --local
 
 # will only build and run remote merge base repo against benchmarks (no local values will be shown)
-yarn start --remote
+pnpm start --remote
 
 # will only build and run remote main repo against benchmarks
-yarn start --remote=main
+pnpm start --remote=main
 
-# same as "yarn start"
-yarn start --remote --local
+# same as "pnpm start"
+pnpm start --remote --local
 
 # runs benchmarks with Chrome in headless mode
-yarn start --headless
+pnpm start --headless
 
 # runs only specific string matching benchmarks
-yarn start --benchmark=hacker
+pnpm start --benchmark=hacker
 ```

@@ -281,25 +281,25 @@ Many passes are controlled by feature flags in `Environment.ts`:
 
 ```bash
 # Run all tests
-yarn snap
+pnpm snap
 
 # Run specific fixture
-yarn snap -p <fixture-name>
+pnpm snap -p <fixture-name>
 
 # Run with debug output (shows all passes)
-yarn snap -p <fixture-name> -d
+pnpm snap -p <fixture-name> -d
 
 # Compile any file (not just fixtures) and see output
-yarn snap compile <path>
+pnpm snap compile <path>
 
-# Compile any file with debug output (alternative to yarn snap -d -p when you don't have a fixture)
-yarn snap compile --debug <path>
+# Compile any file with debug output (alternative to pnpm snap -d -p when you don't have a fixture)
+pnpm snap compile --debug <path>
 
 # Minimize a failing test case to its minimal reproduction
-yarn snap minimize <path>
+pnpm snap minimize <path>
 
 # Update expected outputs
-yarn snap -u
+pnpm snap -u
 ```
 
 ## Fault Tolerance

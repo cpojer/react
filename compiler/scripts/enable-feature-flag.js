@@ -110,13 +110,13 @@ function escapeRegex(string) {
 }
 
 /**
- * Run yarn snap and capture output
+ * Run pnpm snap and capture output
  */
 function runTests() {
-  console.log('\nRunning test suite (yarn snap)...');
+  console.log('\nRunning test suite (pnpm snap)...');
 
   try {
-    const output = execSync('yarn snap', {
+    const output = execSync('pnpm snap', {
       cwd: COMPILER_ROOT,
       encoding: 'utf8',
       stdio: 'pipe',
@@ -124,7 +124,7 @@ function runTests() {
     });
     return {success: true, output};
   } catch (error) {
-    // yarn snap exits with code 1 when tests fail, which throws an error
+    // pnpm snap exits with code 1 when tests fail, which throws an error
     return {success: false, output: error.stdout || error.message};
   }
 }
@@ -208,10 +208,10 @@ function addPragmaToFixture(filePath, flagName) {
  * Update snapshot files
  */
 function updateSnapshots() {
-  console.log('\nUpdating snapshots (yarn snap -u)...');
+  console.log('\nUpdating snapshots (pnpm snap -u)...');
 
   try {
-    execSync('yarn snap -u', {
+    execSync('pnpm snap -u', {
       cwd: COMPILER_ROOT,
       encoding: 'utf8',
       stdio: 'pipe',
@@ -229,7 +229,7 @@ function updateSnapshots() {
  * Verify all tests pass
  */
 function verifyAllTestsPass() {
-  console.log('\nRunning final verification (yarn snap)...');
+  console.log('\nRunning final verification (pnpm snap)...');
 
   const {success, output} = runTests();
 

@@ -134,10 +134,10 @@ WORKTREE_CREATED=true
 
 # --- Install dependencies ---
 echo "Installing compiler dependencies..."
-(cd "$WORKTREE_PATH/compiler" && yarn install)
+(cd "$WORKTREE_PATH/compiler" && pnpm install --frozen-lockfile)
 
 echo "Installing root dependencies..."
-(cd "$WORKTREE_PATH" && yarn install)
+(cd "$WORKTREE_PATH" && pnpm install --frozen-lockfile)
 
 echo "Worktree '$NAME' created successfully at $WORKTREE_PATH"
 

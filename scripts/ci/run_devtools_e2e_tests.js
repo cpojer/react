@@ -50,7 +50,7 @@ function logError(loggable) {
 function buildInlinePackage() {
   logBright('Building inline packages');
 
-  buildProcess = spawn('yarn', ['build'], {cwd: inlinePackagePath});
+  buildProcess = spawn('pnpm', ['build'], {cwd: inlinePackagePath});
   buildProcess.stdout.on('data', data => {
     logDim(data);
   });
@@ -84,9 +84,9 @@ function runTestShell() {
   logBright('Starting testing shell server');
 
   if (!reactVersion) {
-    serverProcess = spawn('yarn', ['start'], {cwd: shellPackagePath});
+    serverProcess = spawn('pnpm', ['start'], {cwd: shellPackagePath});
   } else {
-    serverProcess = spawn('yarn', ['start'], {
+    serverProcess = spawn('pnpm', ['start'], {
       cwd: shellPackagePath,
       env: {...process.env, REACT_VERSION: reactVersion},
     });
@@ -126,7 +126,7 @@ async function runEndToEndTests() {
   logBright('Running e2e tests');
   if (!reactVersion) {
     testProcess = spawn(
-      'yarn',
+      'pnpm',
       ['test:e2e', `--output=${playwrightArtifactsPath}`],
       {
         cwd: inlinePackagePath,
@@ -134,7 +134,7 @@ async function runEndToEndTests() {
     );
   } else {
     testProcess = spawn(
-      'yarn',
+      'pnpm',
       ['test:e2e', `--output=${playwrightArtifactsPath}`],
       {
         cwd: inlinePackagePath,

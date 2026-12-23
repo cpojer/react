@@ -1,30 +1,13 @@
 'use strict';
 
-const Git = require('nodegit');
-const rimraf = require('rimraf');
+const {promisify} = require('util');
+const execFile = promisify(require('child_process').execFile);
+const rimraf = promisify(require('rimraf'));
 const ncp = require('ncp').ncp;
 const {existsSync} = require('fs');
-const exec = require('child_process').exec;
 const {join} = require('path');
 
 const reactUrl = 'https://github.com/react/react.git';
-
-function cleanDir() {
-  return new Promise(_resolve => rimraf('remote-repo', _resolve));
-}
-
-function executeCommand(command) {
-  return new Promise(_resolve =>
-    exec(command, error => {
-      if (!error) {
-        _resolve();
-      } else {
-        console.error(error);
-        process.exit(1);
-      }
-    })
-  );
-}
 
 function asyncCopyTo(from, to) {
   return new Promise(_resolve => {
@@ -51,12 +34,10 @@ async function buildBenchmark(reactPath = getDefaultReactPath(), benchmark) {
 }
 
 async function getMergeBaseFromLocalGitRepo(localRepo) {
-  const repo = await Git.Repository.open(localRepo);
-  return await Git.Merge.base(
-    repo,
-    await repo.getHeadCommit(),
-    await repo.getBranchCommit('main')
-  );
+  const {stdout} = await execFile('git', ['merge-base', 'HEAD', 'main'], {
+    cwd: localRepo,
+  });
+  return stdout.trim();
 }
 
 async function buildBenchmarkBundlesFromGitRepo(
@@ -65,46 +46,33 @@ async function buildBenchmarkBundlesFromGitRepo(
   url = reactUrl,
   clean
 ) {
-  let repo;
-  const remoteRepoDir = getDefaultReactPath();
-
-  if (!skipBuild) {
-    if (clean) {
-      //clear remote-repo folder
-      await cleanDir(remoteRepoDir);
-    }
-    // check if remote-repo directory already exists
-    if (existsSync(remoteRepoDir)) {
-      repo = await Git.Repository.open(remoteRepoDir);
-      // fetch all the latest remote changes
-      await repo.fetchAll();
-    } else {
-      // if not, clone the repo to remote-repo folder
-      repo = await Git.Clone(url, remoteRepoDir);
-    }
-    let commit = await repo.getBranchCommit('main');
-    // reset hard to this remote head
-    await Git.Reset.reset(repo, commit, Git.Reset.TYPE.HARD);
-    // then we checkout the latest main head
-    await repo.checkoutBranch('main');
-    // make sure we pull in the latest changes
-    await repo.mergeBranches('main', 'origin/main');
-    // then we check if we need to move the HEAD to the merge base
-    if (commitId && commitId !== 'main') {
-      // as the commitId probably came from our local repo
-      // we use it to lookup the right commit in our remote repo
-      commit = await Git.Commit.lookup(repo, commitId);
-      // then we checkout the merge base
-      await Git.Checkout.tree(repo, commit);
-    }
-    await buildReactBundles();
+  if (skipBuild) {
+    return;
   }
+
+  const cwd = getDefaultReactPath();
+  if (clean) {
+    await rimraf(cwd);
+  }
+  if (existsSync(cwd)) {
+    await execFile('git', ['fetch', 'origin'], {cwd});
+  } else {
+    await execFile('git', ['clone', '--', url, cwd]);
+  }
+
+  const revision = !commitId || commitId === 'main' ? 'origin/main' : commitId;
+  await execFile('git', ['switch', '--detach', '--', revision], {cwd});
+  await buildReactBundles(cwd);
 }
 
 async function buildReactBundles(reactPath = getDefaultReactPath(), skipBuild) {
   if (!skipBuild) {
-    await executeCommand(
-      `cd ${reactPath} && yarn && yarn build react/index,react-dom/index --type=UMD_PROD`
+    const options = {cwd: reactPath};
+    await execFile('pnpm', ['install', '--frozen-lockfile'], options);
+    await execFile(
+      'pnpm',
+      ['build', 'react/index,react-dom/index', '--type=UMD_PROD'],
+      options
     );
   }
 }

@@ -3,7 +3,7 @@
 'use strict';
 
 const chalk = require('chalk');
-const {execSync} = require('child_process');
+const {execFileSync} = require('child_process');
 const {join} = require('path');
 const {argv} = require('yargs');
 
@@ -16,11 +16,17 @@ const main = async () => {
 
   const cwd = join(__dirname, 'build');
   if (crx) {
-    const crxPath = join(__dirname, '..', 'node_modules', '.bin', 'crx');
-
-    execSync(`${crxPath} pack ./unpacked -o ReactDevTools.crx`, {
-      cwd,
-    });
+    execFileSync(
+      process.execPath,
+      [
+        require.resolve('crx/src/cli.js'),
+        'pack',
+        './unpacked',
+        '-o',
+        'ReactDevTools.crx',
+      ],
+      {cwd}
+    );
   }
 
   console.log(chalk.green('\nThe Microsoft Edge extension has been built!'));
@@ -33,7 +39,7 @@ const main = async () => {
 
   console.log(chalk.green('\nYou can test this build by running:'));
   console.log(chalk.gray('\n# From the react-devtools root directory:'));
-  console.log('yarn run test:edge\n');
+  console.log('pnpm run test:edge\n');
 };
 
 main();

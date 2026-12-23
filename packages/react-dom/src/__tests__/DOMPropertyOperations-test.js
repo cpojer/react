@@ -9,7 +9,7 @@
 
 'use strict';
 
-// Set by `yarn test-fire`.
+// Set by `pnpm test-fire`.
 const {disableInputAttributeSyncing} = require('shared/ReactFeatureFlags');
 
 describe('DOMPropertyOperations', () => {

@@ -173,7 +173,7 @@ function Component() {
 }
 ```
 
-**After MergeReactiveScopesThatInvalidateTogether** (from `yarn snap -p merge-consecutive-scopes-deps-subset-of-decls.js -d`):
+**After MergeReactiveScopesThatInvalidateTogether** (from `pnpm snap -p merge-consecutive-scopes-deps-subset-of-decls.js -d`):
 ```
 scope @1 [7:24] dependencies=[count$32:TPrimitive] declarations=[$51_@5] reassignments=[] {
   [8] $35_@1 = Function @context[setCount$33, count$32]  // decrement callback

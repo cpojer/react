@@ -13,7 +13,10 @@ Before proceeding, consider your motivation:
 
 # Process
 
-If this is your first time running the release scripts, go to the `scripts/release` directory and run `yarn` to install the dependencies.
+From `scripts/release`, run `pnpm --filter react-release-script install --frozen-lockfile`.
+The packaging tests use Chromium. If you previously installed the CLI with
+`--ignore-scripts`, run `pnpm --filter react-release-script rebuild puppeteer`
+before running those tests.
 
 The release process consists of several phases, each one represented by one of the scripts below.
 

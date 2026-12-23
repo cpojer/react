@@ -5,8 +5,8 @@ This package allows you to test arbitrary values and see if they're a particular
 ## Installation
 
 ```sh
-# Yarn
-yarn add react-is
+# pnpm
+pnpm add react-is
 
 # NPM
 npm install react-is

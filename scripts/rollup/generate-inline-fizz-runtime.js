@@ -89,7 +89,7 @@ async function main() {
   let outputCode = [
     '// This is a generated file. The source files are in react-dom-bindings/src/server/fizz-instruction-set.',
     '// The build script is at scripts/rollup/generate-inline-fizz-runtime.js.',
-    '// Run `yarn generate-inline-fizz-runtime` to generate.',
+    '// Run `pnpm generate-inline-fizz-runtime` to generate.',
     ...exportStatements,
   ].join('\n');
 

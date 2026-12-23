@@ -99,7 +99,7 @@ function Component(props) {
 }
 ```
 
-**After PropagateEarlyReturns** (from `yarn snap -p early-return-within-reactive-scope.js -d`):
+**After PropagateEarlyReturns** (from `pnpm snap -p early-return-within-reactive-scope.js -d`):
 ```
 scope @0 [...] earlyReturn={id: #t34$34, label: 14} {
   [0] $36 = LoadGlobal(global) Symbol

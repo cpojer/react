@@ -29,7 +29,7 @@ const forgetOptions: EnvironmentConfig = validateEnvironmentConfig({
 const debugMode = process.env['DEBUG_FORGET_COMPILER'] != null;
 
 const compilerCacheKey = execSync(
-  'yarn --silent --cwd ../.. hash packages/babel-plugin-react-compiler/dist',
+  'pnpm --silent --dir ../.. run hash packages/babel-plugin-react-compiler/dist',
 )
   .toString()
   .trim();

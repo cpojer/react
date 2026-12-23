@@ -5,14 +5,14 @@
   Before submitting a pull request, please make sure the following is done:
 
   1. Fork [the repository](https://github.com/react/react) and create your branch from `main`.
-  2. Run `yarn` in the repository root.
+  2. Run `pnpm install` in the repository root.
   3. If you've fixed a bug or added code that should be tested, add tests!
-  4. Ensure the test suite passes (`yarn test`). Tip: `yarn test --watch TestName` is helpful in development.
-  5. Run `yarn test --prod` to test in the production environment. It supports the same options as `yarn test`.
-  6. If you need a debugger, run `yarn test --debug --watch TestName`, open `chrome://inspect`, and press "Inspect".
-  7. Format your code with [prettier](https://github.com/prettier/prettier) (`yarn prettier`).
-  8. Make sure your code lints (`yarn lint`). Tip: `yarn linc` to only check changed files.
-  9. Run the [Flow](https://flowtype.org/) type checks (`yarn flow`).
+  4. Ensure the test suite passes (`pnpm test`). Tip: `pnpm test --watch TestName` is helpful in development.
+  5. Run `pnpm test --prod` to test in the production environment. It supports the same options as `pnpm test`.
+  6. If you need a debugger, run `pnpm test --debug --watch TestName`, open `chrome://inspect`, and press "Inspect".
+  7. Format your code with [prettier](https://github.com/prettier/prettier) (`pnpm prettier`).
+  8. Make sure your code lints (`pnpm lint`). Tip: `pnpm linc` to only check changed files.
+  9. Run the [Flow](https://flowtype.org/) type checks (`pnpm flow`).
   10. If you haven't already, complete the CLA.
 
   Learn more about contributing: https://reactjs.org/docs/how-to-contribute.html

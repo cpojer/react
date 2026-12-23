@@ -6,7 +6,7 @@
   "scripts": {
     "build": "rimraf dist && tsup",
     "test": "jest",
-    "watch": "yarn build --watch"
+    "watch": "pnpm build --watch"
   },
   "files": [
     "dist"

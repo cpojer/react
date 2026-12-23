@@ -14,9 +14,6 @@
     "jsx": "react-jsxdev",
     "rootDir": "../..",
     "baseUrl": ".",
-    "typeRoots": [
-      "../../node_modules/@types"
-    ],
     "checkJs": false,
     "allowJs": false,
 

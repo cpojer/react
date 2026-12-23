@@ -34,6 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -44,10 +45,10 @@ jobs:
           path: |
             node_modules
             packages/*/node_modules
-          key: runtime-eslint_e2e-node_modules-v7-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-eslint_e2e-node_modules-v7-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       # The shared workspace cache does not include the per-version fixtures.
       - name: Install fixture dependencies

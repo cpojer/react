@@ -29,7 +29,7 @@ Arguments:
 
 ## Instructions
 
-1. Run `yarn flags $ARGUMENTS`
+1. Run `pnpm flags $ARGUMENTS`
 2. Explain the output to the user
 3. For --diff, highlight meaningful differences
 

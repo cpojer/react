@@ -8,7 +8,7 @@
   "scripts": {
     "build": "rimraf dist && tsup",
     "test": "echo 'no tests'",
-    "watch": "yarn build --watch"
+    "watch": "pnpm build --watch"
   },
   "dependencies": {
     "@babel/core": "^7.24.4",

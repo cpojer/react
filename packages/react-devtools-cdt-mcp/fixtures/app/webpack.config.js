@@ -12,7 +12,7 @@ const isE2E = process.env.E2E === 'true' || process.env.CI === 'true';
 // React and the DevTools backend dependencies the facade pulls in are resolved
 // from the monorepo build output — the same approach react-devtools-shell uses,
 // so the fixture runs against React from source rather than a CDN copy. Run
-// `yarn build-for-devtools` from the repo root first to populate this folder.
+// `pnpm build-for-devtools` from the repo root first to populate this folder.
 const builtModulesDir = resolve(
   __dirname,
   '..',

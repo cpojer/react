@@ -12,8 +12,8 @@ const run = async ({cwd, dry, tempDirectory}) => {
     cwd: tempDirectory,
   };
 
-  await exec('yarn install', defaultOptions);
-  await exec('yarn build -- --extract-errors', defaultOptions);
+  await exec('pnpm install --frozen-lockfile', defaultOptions);
+  await exec('pnpm build --extract-errors', defaultOptions);
 
   const tempNodeModulesPath = join(tempDirectory, 'build', 'node_modules');
   const buildPath = join(cwd, 'build');

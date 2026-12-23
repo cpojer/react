@@ -1,11 +1,11 @@
 {
-  "private": "true",
+  "private": true,
   "name": "react-forgive-client",
   "version": "0.0.0",
   "description": "Experimental LSP client",
   "license": "MIT",
   "scripts": {
-    "build": "echo 'no build'",
+    "build": "node ../scripts/build.mjs -t client",
     "test": "echo 'no tests'"
   },
   "repository": {

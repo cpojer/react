@@ -19,9 +19,9 @@ Arguments:
 
 ## Instructions
 
-1. Run `yarn flow $ARGUMENTS` (use `dom-node` if no argument)
+1. Run `pnpm flow $ARGUMENTS` (use `dom-node` if no argument)
 2. Report type errors with file locations
-3. For comprehensive checking (slow), use `yarn flow-ci`
+3. For comprehensive checking (slow), use `pnpm flow-ci`
 
 ## Common Mistakes
 

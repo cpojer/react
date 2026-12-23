@@ -1,5 +1,8 @@
 # Releasing DevTools
 
+From `scripts/devtools`, install the release tools with
+`pnpm --filter react-devtools-release-script install --frozen-lockfile`.
+
 To release DevTools, do the following steps (in order):
 1. [Prepare a release](#prepare-a-release)
 2. [Build and test a release](#build-and-test-a-release)

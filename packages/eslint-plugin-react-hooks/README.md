@@ -10,8 +10,8 @@ Assuming you already have ESLint installed, run:
 # npm
 npm install eslint-plugin-react-hooks --save-dev
 
-# yarn
-yarn add eslint-plugin-react-hooks --dev
+# pnpm
+pnpm add eslint-plugin-react-hooks --dev
 ```
 
 ### Flat Config (eslint.config.js|ts)

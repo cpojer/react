@@ -63,6 +63,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Modern Node.js ships with npm that supports trusted publishing.
@@ -75,8 +76,8 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
-      - run: yarn install --frozen-lockfile
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Publish react-devtools-cdt-mcp
         working-directory: packages/react-devtools-cdt-mcp

@@ -13,8 +13,8 @@ Arguments:
 ## Instructions
 
 Run these first in sequence:
-1. Run `yarn prettier` - format code (stop if fails)
-2. Run `yarn linc` - lint changed files (stop if fails)
+1. Run `pnpm prettier` - format code (stop if fails)
+2. Run `pnpm linc` - lint changed files (stop if fails)
 
 Then run these with subagents in parallel:
 1. Use `/flow` to type check (stop if fails)
