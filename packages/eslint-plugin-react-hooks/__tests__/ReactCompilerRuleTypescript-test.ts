@@ -113,7 +113,7 @@ const tests: CompilerTestCases = {
       `,
       errors: [
         {
-          message: /Modifying component props/,
+          message: /Do not mutate component props or hook arguments/,
         },
       ],
     },
@@ -128,7 +128,7 @@ const tests: CompilerTestCases = {
       `,
       errors: [
         {
-          message: /Modifying component props/,
+          message: /Do not mutate component props or hook arguments/,
         },
       ],
     },
@@ -143,7 +143,7 @@ const tests: CompilerTestCases = {
       `,
       errors: [
         {
-          message: /Modifying component props/,
+          message: /Do not mutate component props or hook arguments/,
         },
       ],
     },
@@ -158,7 +158,7 @@ const tests: CompilerTestCases = {
       `,
       errors: [
         {
-          message: /Modifying component props/,
+          message: /Do not mutate component props or hook arguments/,
         },
       ],
     },
@@ -173,7 +173,7 @@ const tests: CompilerTestCases = {
       `,
       errors: [
         {
-          message: /Modifying component props/,
+          message: /Do not mutate component props or hook arguments/,
         },
       ],
     },
@@ -188,7 +188,7 @@ const tests: CompilerTestCases = {
       `,
       errors: [
         {
-          message: /Modifying component props/,
+          message: /Do not mutate component props or hook arguments/,
         },
       ],
     },

@@ -1,3 +1,9 @@
+## 8.0.0-beta.0
+
+- Compiler rules now use Oxc automatically for JavaScript, JSX, TypeScript and TSX. The rule names and recommended presets are unchanged.
+- This beta requires Node 20.19 or 22.12 and later. Set `DISABLE_V8_COMPILE_CACHE=1` when running the ESLint 6 or 7 CLI with compiler rules enabled.
+- Compiler messages and coverage can differ. Flow syntax, compiler logger callbacks and compiler-provided editor suggestions are unsupported in this beta. The standalone `rules-of-hooks` and `exhaustive-deps` rules are unchanged.
+
 ## 7.1.1
 
 **Note:** 7.1.0 accidentally removed the `component-hook-factories` rule, causing errors for users who referenced it in their ESLint config. This is now fixed.

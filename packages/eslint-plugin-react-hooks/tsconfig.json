@@ -9,7 +9,6 @@
     "types": ["estree-jsx", "node"],
     "downlevelIteration": true,
     "paths": {
-      "babel-plugin-react-compiler": ["../../compiler/packages/babel-plugin-react-compiler/src"],
       "shared/*": ["../shared/*"]
     },
     "jsx": "react-jsxdev",

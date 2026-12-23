@@ -40,6 +40,18 @@ export default defineConfig([
 ]);
 ```
 
+### Compiler diagnostics
+
+The compiler-backed rules use `oxc-transform-react` directly for JavaScript,
+JSX, TypeScript and TSX. They require Node 20.19 or a Node release from 22.12
+onward. Flow syntax and compiler-provided editor suggestions are currently
+unsupported. The standalone `rules-of-hooks` and `exhaustive-deps` rules
+continue to use ESLint's syntax tree.
+
+The ESLint 6 and 7 CLIs use a CommonJS compile cache that cannot load Oxc's
+ES module. Set `DISABLE_V8_COMPILE_CACHE=1` when running those CLIs with
+compiler rules enabled.
+
 ### Legacy Config (.eslintrc)
 
 If you are still using ESLint below 9.0.0, the `recommended` preset can also be used to enable all recommended rules.

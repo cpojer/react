@@ -33,7 +33,7 @@ const canaryChannelLabel = 'canary';
 const rcNumber = 0;
 
 const stablePackages = {
-  'eslint-plugin-react-hooks': '7.1.1',
+  'eslint-plugin-react-hooks': '8.0.0-beta.0',
   'jest-react': '0.18.0',
   react: ReactVersion,
   'react-art': ReactVersion,
