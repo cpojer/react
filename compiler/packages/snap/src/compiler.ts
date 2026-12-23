@@ -49,7 +49,7 @@ export function parseSourceType(source: string): 'script' | 'module' {
 /**
  * Parse react compiler plugin + environment options from test fixture. Note
  * that although this primarily uses `Environment:parseConfigPragma`, it also
- * has test fixture specific (i.e. not applicable to playground) parsing logic.
+ * has fixture-specific parsing logic.
  */
 function makePluginOptions(
   firstLine: string,

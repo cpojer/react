@@ -6,7 +6,6 @@ node_modules
 .watchman-cookie-*
 dist
 .vscode
-!packages/playground/.vscode
 testfilter.txt
 .claude/settings.local.json
 

@@ -71,7 +71,7 @@ function* splitPragma(
 }
 
 /**
- * For snap test fixtures and playground only.
+ * For snap test fixtures only.
  */
 function parseConfigPragmaEnvironmentForTest(
   pragma: string,
@@ -107,7 +107,7 @@ function parseConfigPragmaEnvironmentForTest(
   if (config.success) {
     /**
      * Unless explicitly enabled, do not insert HMR handling code
-     * in test fixtures or playground to reduce visual noise.
+     * in test fixtures to reduce visual noise.
      */
     if (config.data.enableResetCacheOnSourceFileChanges == null) {
       config.data.enableResetCacheOnSourceFileChanges = false;

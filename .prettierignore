@@ -16,7 +16,6 @@ packages/react-devtools-shell/dist
 # react compiler
 compiler/**/dist
 compiler/**/__tests__/fixtures/**/*.expect.md
-compiler/**/.next
 
 # contains invalid graphql`...` which results in a promise rejection error from `yarn prettier-all`.
 compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/error.todo-kitchensink.js
@@ -26,9 +25,6 @@ compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/er
 compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/memoize-value-block-value-sequence.js
 # preserves minimized production input; formatting changes the reduced repro shape.
 compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/todo-round3_promote_used_temps.js
-
-compiler/target
-compiler/apps/playground/public
 
 compiler/**/LICENSE
 compiler/*.md*
