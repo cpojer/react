@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+    - name: React Compiler
+      url: https://github.com/react/compiler/issues/new/choose
+      about: Report issues with the React Compiler in its own repository.
     - name: 📃 Documentation Issue
       url: https://github.com/reactjs/react.dev/issues/new/choose
       about: This issue tracker is not for documentation issues. Please file documentation issues here.

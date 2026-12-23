@@ -26,13 +26,10 @@ To check another version locally, switch Node versions, run
 `pnpm install --frozen-lockfile`, then run
 `pnpm test` and `pnpm test --prod`.
 
-The compiler and scripts have separate pnpm workspaces so they can use
-their own dependency versions. From the repository root, run:
+React Compiler development lives in [react/compiler](https://github.com/react/compiler).
 
-```sh
-pnpm --dir compiler install --frozen-lockfile
-pnpm --dir scripts install --frozen-lockfile
-```
+The release scripts have a separate pnpm workspace. Install their dependencies
+with `pnpm --dir scripts install --frozen-lockfile` from the repository root.
 
 For release commands that skip packaging tests, install just the CLI with
 `pnpm --dir scripts --filter react-release-script install --frozen-lockfile --ignore-scripts`.
