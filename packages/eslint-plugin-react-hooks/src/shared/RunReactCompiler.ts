@@ -6,21 +6,10 @@
  */
 /* eslint-disable no-for-of-loops/no-for-of-loops */
 
-import {transformFromAstSync} from '@babel/core';
-import {parse as babelParse} from '@babel/parser';
-import {File} from '@babel/types';
-import BabelPluginReactCompiler, {
-  parsePluginOptions,
-  validateEnvironmentConfig,
-  type PluginOptions,
-  Logger,
-  LoggerEvent,
-} from 'babel-plugin-react-compiler';
 import type {SourceCode} from 'eslint';
 import type * as ESTree from 'estree';
-import * as FlowParser from 'flow-parser';
+import type {ReactCompilerOptions} from 'oxc-transform-react';
 import {isDeepStrictEqual} from 'util';
-import type {ParseResult} from '@babel/parser';
 import {
   eprh_enableUseKeyedStateCompilerLint,
   eprh_enableVerboseNoSetStateInEffectCompilerLint,
@@ -52,12 +41,6 @@ function mayContainReactCode(sourceCode: SourceCode): boolean {
 }
 
 function checkTopLevelNode(node: ESTree.Node): boolean {
-  // Handle Flow component/hook declarations (hermes-eslint produces these node types)
-  // @ts-expect-error not part of ESTree spec
-  if (node.type === 'ComponentDeclaration' || node.type === 'HookDeclaration') {
-    return true;
-  }
-
   // Handle: export function MyComponent() {} or export const useHook = () => {}
   if (node.type === 'ExportNamedDeclaration') {
     const decl = (node as ESTree.ExportNamedDeclaration).declaration;
@@ -83,12 +66,7 @@ function checkTopLevelNode(node: ESTree.Node): boolean {
   }
 
   // Handle: function MyComponent() {}
-  // Also handles Flow component/hook syntax transformed to FunctionDeclaration with flags
   if (node.type === 'FunctionDeclaration') {
-    // Check for Hermes-added flags indicating Flow component/hook syntax
-    if ('__componentDeclaration' in node || '__hookDeclaration' in node) {
-      return true;
-    }
     const id = (node as ESTree.FunctionDeclaration).id;
     if (id != null) {
       const name = id.name;
@@ -123,232 +101,147 @@ function checkTopLevelNode(node: ESTree.Node): boolean {
   return false;
 }
 
-const COMPILER_OPTIONS: PluginOptions = {
-  outputMode: 'lint',
-  panicThreshold: 'none',
-  // Don't emit errors on Flow suppressions--Flow already gave a signal
-  flowSuppressions: false,
-  environment: {
-    validateRefAccessDuringRender: true,
-    validateNoSetStateInRender: true,
-    validateNoSetStateInEffects: true,
-    validateNoJSXInTryStatements: true,
-    validateNoImpureFunctionsInRender: true,
-    validateStaticComponents: true,
-    validateNoFreezingKnownMutableFunctions: true,
-    validateNoVoidUseMemo: true,
-    // TODO: remove, this should be in the type system
-    validateNoCapitalizedCalls: [],
-    validateHooksUsage: true,
-    validateNoDerivedComputationsInEffects: true,
-
-    // Experimental options controlled by ReactFeatureFlags
-    enableUseKeyedState: eprh_enableUseKeyedStateCompilerLint,
-    enableVerboseNoSetStateInEffect:
-      eprh_enableVerboseNoSetStateInEffectCompilerLint,
-    validateExhaustiveEffectDependencies:
-      eprh_enableExhaustiveEffectDependenciesCompilerLint,
-  },
+const DEFAULT_ENVIRONMENT = {
+  validateRefAccessDuringRender: true,
+  validateNoSetStateInRender: true,
+  validateNoSetStateInEffects: true,
+  validateNoJsxInTryStatements: true,
+  validateNoImpureFunctionsInRender: true,
+  validateStaticComponents: true,
+  validateNoFreezingKnownMutableFunctions: true,
+  validateNoVoidUseMemo: true,
+  validateNoCapitalizedCalls: [],
+  validateHooksUsage: true,
+  validateNoDerivedComputationsInEffects: true,
+  enableUseKeyedState: eprh_enableUseKeyedStateCompilerLint,
+  enableVerboseNoSetStateInEffect:
+    eprh_enableVerboseNoSetStateInEffectCompilerLint,
+  validateExhaustiveEffectDependencies:
+    eprh_enableExhaustiveEffectDependenciesCompilerLint,
 };
 
-export type RunCacheEntry = {
-  sourceCode: string;
-  filename: string;
-  userOpts: PluginOptions;
-  flowSuppressions: Array<{line: number; code: string}>;
-  events: Array<LoggerEvent>;
+type Diagnostic = {
+  category: string;
+  loc: ESTree.SourceLocation;
+  message: string;
 };
 
-type RunParams = {
-  sourceCode: SourceCode;
-  filename: string;
-  userOpts: PluginOptions;
+export type LintResult = {
+  diagnostics: Array<Diagnostic>;
+  analyzed: Set<number>;
 };
-const FLOW_SUPPRESSION_REGEX = /\$FlowFixMe\[([^\]]*)\]/g;
 
-function getFlowSuppressions(
-  sourceCode: SourceCode,
-): Array<{line: number; code: string}> {
-  const comments = sourceCode.getAllComments();
-  const results: Array<{line: number; code: string}> = [];
+type Options = ReactCompilerOptions & {
+  environment?: {validateNoJSXInTryStatements?: boolean};
+};
 
-  for (const commentNode of comments) {
-    const matches = commentNode.value.matchAll(FLOW_SUPPRESSION_REGEX);
-    for (const match of matches) {
-      if (match.index != null && commentNode.loc != null) {
-        const code = match[1];
-        results.push({
-          line: commentNode.loc!.end.line,
-          code,
-        });
+function lint(
+  source: SourceCode,
+  filename: string,
+  options: Options,
+): LintResult {
+  const diagnostics: Array<Diagnostic> = [];
+  const analyzed = new Set<number>();
+  if (!mayContainReactCode(source)) {
+    return {diagnostics, analyzed};
+  }
+
+  // Load the native binding only when a compiler rule needs it.
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const oxc: typeof import('oxc-transform-react') = require('oxc-transform-react');
+  const {validateNoJSXInTryStatements, ...environment} =
+    options.environment ?? {};
+  const {errors, compilationOutcomes} = oxc.transformSync(
+    filename,
+    source.text,
+    {
+      lang: /\.tsx$/i.test(filename)
+        ? 'tsx'
+        : /\.[cm]?ts$/i.test(filename)
+          ? 'ts'
+          : 'jsx',
+      sourceType: 'unambiguous',
+      jsx: 'preserve',
+      reactCompiler: {
+        panicThreshold: 'none',
+        flowSuppressions: false,
+        ...options,
+        environment: {
+          ...DEFAULT_ENVIRONMENT,
+          validateNoJsxInTryStatements:
+            validateNoJSXInTryStatements ??
+            DEFAULT_ENVIRONMENT.validateNoJsxInTryStatements,
+          ...environment,
+        },
+        outputMode: 'lint',
+        reportDiagnostics: true,
+        reportCompilationOutcomes: true,
+      },
+    },
+  );
+
+  if (environment.validateRefAccessDuringRender !== false) {
+    compilationOutcomes?.forEach(outcome => {
+      if (outcome.kind === 'analyzed') {
+        analyzed.add(outcome.start);
       }
-    }
+    });
   }
-  return results;
+  if (errors.length === 0) {
+    return {diagnostics, analyzed};
+  }
+
+  // Oxc labels use UTF-8 bytes. ESLint indexes JS strings in UTF-16.
+  const bytes =
+    Buffer.byteLength(source.text) === source.text.length
+      ? null
+      : Buffer.from(source.text);
+  const location = (offset: number) =>
+    source.getLocFromIndex(
+      bytes === null ? offset : bytes.toString('utf8', 0, offset).length,
+    );
+  for (const error of errors) {
+    const category = error.code?.name;
+    const label = error.labels[0];
+    // ESLint's configured parser owns syntax errors, including unsupported Flow.
+    if (error.code?.scope !== 'react-compiler' || !category || !label) {
+      continue;
+    }
+    const message = '[ReactCompilerError] ' + error.message;
+    diagnostics.push({
+      category,
+      loc: {start: location(label.start), end: location(label.end)},
+      message: error.helpMessage
+        ? message + '\n\n' + error.helpMessage
+        : message,
+    });
+  }
+  return {diagnostics, analyzed};
 }
 
-function runReactCompilerImpl({
-  sourceCode,
-  filename,
-  userOpts,
-}: RunParams): RunCacheEntry {
-  // Compat with older versions of eslint
-  const options = parsePluginOptions({
-    ...COMPILER_OPTIONS,
-    ...userOpts,
-    environment: {
-      ...COMPILER_OPTIONS.environment,
-      ...userOpts.environment,
-    },
-  });
-  const results: RunCacheEntry = {
-    sourceCode: sourceCode.text,
-    filename,
-    userOpts,
-    flowSuppressions: [],
-    events: [],
-  };
-  const userLogger: Logger | null = options.logger;
-  options.logger = {
-    logEvent: (eventFilename, event): void => {
-      userLogger?.logEvent(eventFilename, event);
-      results.events.push(event);
-    },
-  };
+// All rules for one lint pass share the same SourceCode. Release the results
+// when ESLint releases that file, including after a fix changes the source.
+type Entry = {filename: string; options: Options; result: LintResult};
+const cache = new WeakMap<SourceCode, Array<Entry>>();
 
-  try {
-    options.environment = validateEnvironmentConfig(options.environment ?? {});
-  } catch (err: unknown) {
-    options.logger?.logEvent(filename, err as LoggerEvent);
+export default function runReactCompiler(
+  source: SourceCode,
+  filename: string,
+  options: Options,
+): LintResult {
+  let entries = cache.get(source);
+  if (entries == null) {
+    entries = [];
+    cache.set(source, entries);
   }
-
-  let babelAST: ParseResult<File> | null = null;
-
-  if (filename.endsWith('.tsx') || filename.endsWith('.ts')) {
-    try {
-      babelAST = babelParse(sourceCode.text, {
-        sourceFilename: filename,
-        sourceType: 'unambiguous',
-        plugins: ['typescript', 'jsx'],
-      });
-    } catch {
-      /* empty */
-    }
-  } else {
-    try {
-      babelAST = FlowParser.parse(sourceCode.text, {
-        babel: true,
-        enableExperimentalComponentSyntax: true,
-        sourceFilename: filename,
-        sourceType: 'module',
-      });
-    } catch {
-      /* empty */
-    }
+  const cached = entries.find(
+    entry =>
+      entry.filename === filename && isDeepStrictEqual(entry.options, options),
+  );
+  if (cached != null) {
+    return cached.result;
   }
-
-  if (babelAST != null) {
-    results.flowSuppressions = getFlowSuppressions(sourceCode);
-    try {
-      transformFromAstSync(babelAST, sourceCode.text, {
-        filename,
-        highlightCode: false,
-        retainLines: true,
-        plugins: [[BabelPluginReactCompiler, options]],
-        sourceType: 'module',
-        configFile: false,
-        babelrc: false,
-      });
-    } catch (err) {
-      /* errors handled by injected logger */
-    }
-  }
-
-  return results;
-}
-
-const SENTINEL = Symbol();
-
-// Array backed LRU cache -- should be small < 10 elements
-class LRUCache<K, T> {
-  // newest at headIdx, then headIdx + 1, ..., tailIdx
-  #values: Array<[K, T | Error] | [typeof SENTINEL, void]>;
-  #headIdx: number = 0;
-
-  constructor(size: number) {
-    this.#values = new Array(size).fill(SENTINEL);
-  }
-
-  // gets a value and sets it as "recently used"
-  get(key: K): T | null {
-    const idx = this.#values.findIndex(entry => entry[0] === key);
-    // If found, move to front
-    if (idx === this.#headIdx) {
-      return this.#values[this.#headIdx][1] as T;
-    } else if (idx < 0) {
-      return null;
-    }
-
-    const entry: [K, T] = this.#values[idx] as [K, T];
-
-    const len = this.#values.length;
-    for (let i = 0; i < Math.min(idx, len - 1); i++) {
-      this.#values[(this.#headIdx + i + 1) % len] =
-        this.#values[(this.#headIdx + i) % len];
-    }
-    this.#values[this.#headIdx] = entry;
-    return entry[1];
-  }
-  push(key: K, value: T): void {
-    this.#headIdx =
-      (this.#headIdx - 1 + this.#values.length) % this.#values.length;
-    this.#values[this.#headIdx] = [key, value];
-  }
-}
-const cache = new LRUCache<string, RunCacheEntry>(10);
-
-export default function runReactCompiler({
-  sourceCode,
-  filename,
-  userOpts,
-}: RunParams): RunCacheEntry {
-  const entry = cache.get(filename);
-  if (
-    entry != null &&
-    entry.sourceCode === sourceCode.text &&
-    isDeepStrictEqual(entry.userOpts, userOpts)
-  ) {
-    return entry;
-  }
-
-  // Quick heuristic: skip files that don't appear to contain React code.
-  // We still cache the empty result so subsequent rules don't re-run the check.
-  if (!mayContainReactCode(sourceCode)) {
-    const emptyResult: RunCacheEntry = {
-      sourceCode: sourceCode.text,
-      filename,
-      userOpts,
-      flowSuppressions: [],
-      events: [],
-    };
-    if (entry != null) {
-      Object.assign(entry, emptyResult);
-    } else {
-      cache.push(filename, emptyResult);
-    }
-    return {...emptyResult};
-  }
-
-  const runEntry = runReactCompilerImpl({
-    sourceCode,
-    filename,
-    userOpts,
-  });
-  // If we have a cache entry, we can update it
-  if (entry != null) {
-    Object.assign(entry, runEntry);
-  } else {
-    cache.push(filename, runEntry);
-  }
-  return {...runEntry};
+  const result = lint(source, filename, options);
+  entries.push({filename, options, result});
+  return result;
 }

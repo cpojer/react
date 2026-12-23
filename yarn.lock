@@ -960,19 +960,19 @@
   resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.14.8.tgz#66fd41666b2d7b840bd5ace7f7416d5ac60208d4"
   integrity sha512-syoCQFOoo/fzkWDeM0dLEZi5xqurb5vuyzwIMNZRNun+N/9A4cUZeQaE7dTrB8jGaKuJRBtEOajtnmw0I5hvvA==
 
-"@babel/parser@^7.24.4", "@babel/parser@^7.26.9":
-  version "7.26.9"
-  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.26.9.tgz#d9e78bee6dc80f9efd8f2349dcfbbcdace280fd5"
-  integrity sha512-81NWa1njQblgZbQHxWHpxxCzNsa3ZwvFqpUg7P+NNUU6f3UU2jBEg4OlF/J6rl8+PQGh1q6/zWScd001YwcA5A==
-  dependencies:
-    "@babel/types" "^7.26.9"
-
 "@babel/parser@^7.26.10":
   version "7.26.10"
   resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.26.10.tgz#e9bdb82f14b97df6569b0b038edd436839c57749"
   integrity sha512-6aQR2zGE/QFi8JpDLjUZEPYOs7+mhKXm86VaKFiLP35JQwQb6bwUE+XbvkH0EptsYhbNBSUGaUBLKqxH1xSgsA==
   dependencies:
     "@babel/types" "^7.26.10"
+
+"@babel/parser@^7.26.9":
+  version "7.26.9"
+  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.26.9.tgz#d9e78bee6dc80f9efd8f2349dcfbbcdace280fd5"
+  integrity sha512-81NWa1njQblgZbQHxWHpxxCzNsa3ZwvFqpUg7P+NNUU6f3UU2jBEg4OlF/J6rl8+PQGh1q6/zWScd001YwcA5A==
+  dependencies:
+    "@babel/types" "^7.26.9"
 
 "@babel/parser@^7.27.2", "@babel/parser@^7.28.3":
   version "7.28.3"
@@ -3780,6 +3780,101 @@
   integrity sha512-eJ2jbzjdijiL3B4PrSQaSjuF2sPEQPVCPzBvTHJD9Nz+9dw2SGH4K4xeQJ77YfTq5bRQ+bD8wT11JbeDPmxmGg==
   dependencies:
     "@octokit/openapi-types" "^12.11.0"
+
+"@oxc-transform-react/binding-android-arm-eabi@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-android-arm-eabi/-/binding-android-arm-eabi-0.164.0.tgz#a8bf59691aab586936b3a1fb4b0e2118baf1b8a2"
+  integrity sha512-AzraZcWGFtJ7QMl+rBQJ1En2sMvkXuruwTVhUW3LUaL8O3JlzEMjU/jqExW3h4ISt0xemtlxsdGYFLfWIgZLNg==
+
+"@oxc-transform-react/binding-android-arm64@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-android-arm64/-/binding-android-arm64-0.164.0.tgz#ca4ca5c45724ce427172edea9479fc5b42b9988c"
+  integrity sha512-X3HIo1B5lhGjMq9GvSbD054+e6OccqXZKRaIyhxFaMSfVCG0D4trddeFMUMLXjFONCSRM41RtrwqQ0ByaFGfwQ==
+
+"@oxc-transform-react/binding-darwin-arm64@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-darwin-arm64/-/binding-darwin-arm64-0.164.0.tgz#12f93e5a0c501d13265770e6b79030dd265e9113"
+  integrity sha512-hPijthl1vOm9Pckbh0bUFYoHuvhibhHFgyH+pYLFU+ZpyXZZnACh1Lf6RZyGDeplYWMHux0paFxkqIH8j65A5Q==
+
+"@oxc-transform-react/binding-darwin-x64@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-darwin-x64/-/binding-darwin-x64-0.164.0.tgz#4a5f638e7ec24082b9c7028e09fb569f80c10754"
+  integrity sha512-yFGmPWwGi7Gef6JkDHZGPwR1vGq7s1iEbSjo//nCm9xHk0pjPCoaiLfL6ZCCbeyqvoTFvL5RkvS56aykcCHi5A==
+
+"@oxc-transform-react/binding-freebsd-x64@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-freebsd-x64/-/binding-freebsd-x64-0.164.0.tgz#cfaca0a2d9bcfe8dfe040975949f16fa6f1cf964"
+  integrity sha512-wW/oPalWA2el9qB9GgGSckjXmSGsChshWKfbTP4DTPb+dak88JDOpGT8cRwQtt7BNM975blmlbQ2Eav3QIBVig==
+
+"@oxc-transform-react/binding-linux-arm-gnueabihf@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-0.164.0.tgz#ce21ca8c7c62bc4ffa85c358ce221eaeda4900f5"
+  integrity sha512-Oh1AoqJYlUNgtrDOsPCHktQXt3bMsz9wa9eOvHyODmnGu3lKeu6mmh9rNMmaBTUW/IyaNSk/JVhZ5pcm3NAauQ==
+
+"@oxc-transform-react/binding-linux-arm-musleabihf@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-0.164.0.tgz#b897349b777547f2ddea6ff2989026ce3386c61d"
+  integrity sha512-ALZIPSCMwYPBuIiEdRf+1nCfCyXpGpm51Jta0S6c9tZ9kJtV9ktgMqIrp74SS4IbdQ0xR4D+dZ2GMarzMLmF7g==
+
+"@oxc-transform-react/binding-linux-arm64-gnu@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-0.164.0.tgz#fa7ffc47174c893037e51cb1fcba0dfb63cfa765"
+  integrity sha512-jW8S1cvfBIIEtryfQsr+ySLykwRQXA+es52jayJtHCvHOAVckN/td2JIqLZHgCHaBAacgljiG1JvQmOYCIixXg==
+
+"@oxc-transform-react/binding-linux-arm64-musl@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-arm64-musl/-/binding-linux-arm64-musl-0.164.0.tgz#8b226a628cc02257687e28c0d8a8ffcf7b10f818"
+  integrity sha512-7tMykpQbMPM12KSEMU/VEd/TPtZUnK0CfqxZWIDjHqK1XKGbYzQSLVJ7yX8grGlpY9quz+to/uBbeRqUGT/VPw==
+
+"@oxc-transform-react/binding-linux-ppc64-gnu@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-0.164.0.tgz#71d5a78e70759c99a4449ca4092ab45b1ba738d3"
+  integrity sha512-c6vzzS3G8oyAuE3EVZ10j8PZ3oknN55zkdBv633HQJ0EeRK955vXxd4oTMaT8Tq6C+l/rDCAsOEj4iYGlFtKlA==
+
+"@oxc-transform-react/binding-linux-riscv64-gnu@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-0.164.0.tgz#340a12c7316bdebdea9888336c2a885c9e99e0a6"
+  integrity sha512-oxDbLF54/Sk/P/DIwqdwJgz1tg9XbKl01MbGArJOdoRYLazYwf3xR7jVqTG0gsS5jk+Ig0lgfFtRjOH7WtOnPw==
+
+"@oxc-transform-react/binding-linux-riscv64-musl@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-riscv64-musl/-/binding-linux-riscv64-musl-0.164.0.tgz#6c195fd32feb1ca0f4c9dbd4a7963a0ee1a55f22"
+  integrity sha512-KvMoZIcoapPi1bjSmZAnOzeNyYOR1WhtR8dMEDcnYfFKtoz1V+gFBwtihZRjCxHbSCsm+vmcEJ/cJuSLW6hDQA==
+
+"@oxc-transform-react/binding-linux-s390x-gnu@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-0.164.0.tgz#1d3d77a68ef296fb3ab45aae8634d7a2531d7f27"
+  integrity sha512-KPer4n+BJ8LChDELIMzxCEHmI+FdorbQus0cs2qDwlbPQyhZG1W0HM1bwrOHWD1o2NCTU5uKM2xSSuGIzehKdg==
+
+"@oxc-transform-react/binding-linux-x64-gnu@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.164.0.tgz#47a4a3982706ce5ad4893b231523b76630a5b72b"
+  integrity sha512-lROST1hpDeEt0tpzAGLC+2jX7fbGN9eATI+jlbV60qdrLy+q76paddVTA8mVboC6S4MWISRX1xZvxEY/xf0PTQ==
+
+"@oxc-transform-react/binding-linux-x64-musl@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-linux-x64-musl/-/binding-linux-x64-musl-0.164.0.tgz#62c0ab16f07d300bf496a268369b047787154761"
+  integrity sha512-lIStLeT4QtPNOEb8sSpvx7GLs+7izcofMD6N0hh0oUcV4FFfIi7sa3GGXkkz+OfveoqwsyXafBPYE6zvt6U9LA==
+
+"@oxc-transform-react/binding-openharmony-arm64@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-openharmony-arm64/-/binding-openharmony-arm64-0.164.0.tgz#e4b027ca4d9ac8209e42f3c475cc0919015a48e8"
+  integrity sha512-ObycBr61qGN9pnElkB79hJDLxBkHFJ2AhZd8R7eEdFHKMn8LKEFp6Mk/m8QBJUWj7DsqfGvGwuzcyg5xz22voQ==
+
+"@oxc-transform-react/binding-win32-arm64-msvc@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-0.164.0.tgz#448704c84c875fe414a17cefbcd1d0bf5d6d2fbc"
+  integrity sha512-1YbpQybExxsSLaWbELWtRCxeaIzcw8zt9guhvm01MvTBnoGWq66gpgIQp01KwHs0ztpwLhUgGW+VG5pr/8ScQA==
+
+"@oxc-transform-react/binding-win32-ia32-msvc@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-0.164.0.tgz#99560ad57f99e484ceb5ab7583efda304ce752a7"
+  integrity sha512-EzWV8cfXXhyxz+9+LNjNJ2jcZqfk3EHxWWQvccTLQFdR9W7N+3ilH34bp1uXKlsx36m1YVwaBKHG8DUHL4FLuQ==
+
+"@oxc-transform-react/binding-win32-x64-msvc@0.164.0":
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/@oxc-transform-react/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.164.0.tgz#2d77bad639ea02f91feca67085bb260ac72aba2e"
+  integrity sha512-WfDhm1ZjD/EntnnHt5CPeyo6bvn2scV8RyS31N8inxpKE7U4JDe1mhbx+kegq6OSFGZx7C+4YMrFhORWFTyjYw==
 
 "@peculiar/asn1-cms@^2.11.1", "@peculiar/asn1-cms@^2.6.0":
   version "2.11.1"
@@ -8684,27 +8779,6 @@ flow-bin@^0.317.0:
   resolved "https://registry.yarnpkg.com/flow-bin/-/flow-bin-0.317.0.tgz#91f640a26a61c984cf8197d083d0bbfd144fb3be"
   integrity sha512-3BoVN4+oqRPKNnJ6LTOLMRmJGrB0iW1fkVJ1Pu6E3lMH0F2JwN53I83IqLdrvg+5cpgQkeATmZRL/zHvSNAMiA==
 
-flow-eslint@^0.346.0:
-  version "0.346.0"
-  resolved "https://registry.yarnpkg.com/flow-eslint/-/flow-eslint-0.346.0.tgz#9982c1c7021b9b92f3b779ff7de58cff1de3c352"
-  integrity sha512-aN+32v1U9cogMZMiMRvMEAUzTb6YVhNU4/QXPf4nJ4SIbQF7lxXQXksd8R9K/hhfyI82ScMrl50jvp/UQ7vhPQ==
-  dependencies:
-    esrecurse "^4.3.0"
-    flow-estree "0.346.0"
-    flow-parser "0.346.0"
-
-flow-estree@0.346.0:
-  version "0.346.0"
-  resolved "https://registry.yarnpkg.com/flow-estree/-/flow-estree-0.346.0.tgz#5c3c3f67cb5e6163fe8a48d91104cb9fd814d433"
-  integrity sha512-N8JA91oKiEYz73t+kHtDHMYvHjHJXQDrl6PEItAmc1ejujzEGiWSV8KE4QDFt/HVp6aehCdngR7Ctmx5OhKp6g==
-
-flow-parser@0.346.0, flow-parser@^0.346.0:
-  version "0.346.0"
-  resolved "https://registry.yarnpkg.com/flow-parser/-/flow-parser-0.346.0.tgz#ea306b0351384afddaf5995b5b5c3207cd46922c"
-  integrity sha512-rKC1hda4ovqMg0Fcw8eEd3W69eZVnZdOMeJooJekxgiC8Bf7S99nkESzaLXjLk8sjDnIRWTdVqZ0dGVnlC9+UA==
-  dependencies:
-    flow-estree "0.346.0"
-
 flow-remove-types@^2.317.0:
   version "2.317.0"
   resolved "https://registry.yarnpkg.com/flow-remove-types/-/flow-remove-types-2.317.0.tgz#5ad5e628ed59770f54888995eb7b7d866bf32550"
@@ -11785,6 +11859,31 @@ osenv@0.0.3:
   version "0.0.3"
   resolved "https://registry.yarnpkg.com/osenv/-/osenv-0.0.3.tgz#cd6ad8ddb290915ad9e22765576025d411f29cb6"
   integrity sha1-zWrY3bKQkVrZ4idlV2Al1BHynLY=
+
+oxc-transform-react@0.164.0:
+  version "0.164.0"
+  resolved "https://registry.yarnpkg.com/oxc-transform-react/-/oxc-transform-react-0.164.0.tgz#547bc2d5e17a3ef98f941bb0a2d508d1843b5316"
+  integrity sha512-SXMLyXRAuSRpMjBXuAmhgW362gdRLStUp2F2HH4qStCDtUmMABdgv1GdSRF4ci3B0Z/NETRCjrXYdL97YcNKdg==
+  optionalDependencies:
+    "@oxc-transform-react/binding-android-arm-eabi" "0.164.0"
+    "@oxc-transform-react/binding-android-arm64" "0.164.0"
+    "@oxc-transform-react/binding-darwin-arm64" "0.164.0"
+    "@oxc-transform-react/binding-darwin-x64" "0.164.0"
+    "@oxc-transform-react/binding-freebsd-x64" "0.164.0"
+    "@oxc-transform-react/binding-linux-arm-gnueabihf" "0.164.0"
+    "@oxc-transform-react/binding-linux-arm-musleabihf" "0.164.0"
+    "@oxc-transform-react/binding-linux-arm64-gnu" "0.164.0"
+    "@oxc-transform-react/binding-linux-arm64-musl" "0.164.0"
+    "@oxc-transform-react/binding-linux-ppc64-gnu" "0.164.0"
+    "@oxc-transform-react/binding-linux-riscv64-gnu" "0.164.0"
+    "@oxc-transform-react/binding-linux-riscv64-musl" "0.164.0"
+    "@oxc-transform-react/binding-linux-s390x-gnu" "0.164.0"
+    "@oxc-transform-react/binding-linux-x64-gnu" "0.164.0"
+    "@oxc-transform-react/binding-linux-x64-musl" "0.164.0"
+    "@oxc-transform-react/binding-openharmony-arm64" "0.164.0"
+    "@oxc-transform-react/binding-win32-arm64-msvc" "0.164.0"
+    "@oxc-transform-react/binding-win32-ia32-msvc" "0.164.0"
+    "@oxc-transform-react/binding-win32-x64-msvc" "0.164.0"
 
 p-cancelable@^2.0.0:
   version "2.1.1"
@@ -15279,13 +15378,3 @@ zip-stream@^2.1.2:
     archiver-utils "^2.1.0"
     compress-commons "^2.1.1"
     readable-stream "^3.4.0"
-
-"zod-validation-error@^3.5.0 || ^4.0.0":
-  version "4.0.2"
-  resolved "https://registry.yarnpkg.com/zod-validation-error/-/zod-validation-error-4.0.2.tgz#bc605eba49ce0fcd598c127fee1c236be3f22918"
-  integrity sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==
-
-"zod@^3.25.0 || ^4.0.0":
-  version "4.1.12"
-  resolved "https://registry.yarnpkg.com/zod/-/zod-4.1.12.tgz#64f1ea53d00eab91853195653b5af9eee68970f0"
-  integrity sha512-JInaHOamG8pt5+Ey8kGmdcAcg3OL9reK8ltczgHTAwNhMys/6ThXHityHxVV2p3fkw/c+MAvBHFVYHFZDmjMCQ==

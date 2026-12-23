@@ -7,6 +7,6 @@
   },
   "scripts": {
     "build": "node build.mjs && yarn",
-    "lint": "eslint index.js --report-unused-disable-directives"
+    "lint": "DISABLE_V8_COMPILE_CACHE=1 eslint index.js --report-unused-disable-directives"
   }
 }

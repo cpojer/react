@@ -1268,18 +1268,8 @@ const bundles = [
     // Use process.env.NODE_ENV guard instead of __DEV__ for the dev wrapper.
     wrapWithNodeDevGuard: true,
     preferBuiltins: true,
-    externals: [
-      '@babel/core',
-      'flow-parser',
-      'zod',
-      'zod/v4',
-      'zod-validation-error',
-      'zod-validation-error/v4',
-      'crypto',
-      'util',
-    ],
+    externals: ['oxc-transform-react', 'util'],
     tsconfig: './packages/eslint-plugin-react-hooks/tsconfig.json',
-    prebuild: `mkdir -p ./compiler/packages/babel-plugin-react-compiler/dist && echo "module.exports = require('../src/index.ts');" > ./compiler/packages/babel-plugin-react-compiler/dist/index.js`,
   },
 
   /******* React Fresh *******/

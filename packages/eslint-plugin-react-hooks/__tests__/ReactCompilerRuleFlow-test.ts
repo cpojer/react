@@ -27,114 +27,26 @@ type CompilerTestCases = {
 
 const tests: CompilerTestCases = {
   valid: [
-    // ===========================================
-    // Tests for mayContainReactCode heuristic with Flow syntax
-    // Files that should be SKIPPED (no React-like function names)
-    // These contain code that WOULD trigger errors if compiled,
-    // but since the heuristic skips them, no errors are reported.
-    // ===========================================
+    // The parser accepts Flow declarations that Oxc cannot analyze yet.
+    // Linting them must not crash ESLint or report a spurious syntax error.
     {
-      name: '[Heuristic/Flow] Skips files with only lowercase utility functions',
-      filename: 'utils.js',
-      code: normalizeIndent`
-        function helper(obj) {
-          obj.key = 'value';
-          return obj;
-        }
-      `,
-    },
-    {
-      name: '[Heuristic/Flow] Skips lowercase arrow functions even with mutations',
-      filename: 'helpers.js',
-      code: normalizeIndent`
-        const processData = (input) => {
-          input.modified = true;
-          return input;
-        };
-      `,
-    },
-  ],
-  invalid: [
-    // ===========================================
-    // Tests for mayContainReactCode heuristic with Flow component/hook syntax
-    // These use Flow's component/hook declarations which should be detected
-    // ===========================================
-    {
-      name: '[Heuristic/Flow] Compiles Flow component declaration - detects prop mutation',
       filename: 'component.js',
       code: normalizeIndent`
         component MyComponent(a: {key: string}) {
-          a.key = 'value';
-          return <div />;
+          return <div>{a.key}</div>;
         }
       `,
-      errors: [
-        {
-          message: /Modifying component props/,
-        },
-      ],
     },
     {
-      name: '[Heuristic/Flow] Compiles exported Flow component declaration - detects prop mutation',
-      filename: 'component.js',
-      code: normalizeIndent`
-        export component MyComponent(a: {key: string}) {
-          a.key = 'value';
-          return <div />;
-        }
-      `,
-      errors: [
-        {
-          message: /Modifying component props/,
-        },
-      ],
-    },
-    {
-      name: '[Heuristic/Flow] Compiles default exported Flow component declaration - detects prop mutation',
-      filename: 'component.js',
-      code: normalizeIndent`
-        export default component MyComponent(a: {key: string}) {
-          a.key = 'value';
-          return <div />;
-        }
-      `,
-      errors: [
-        {
-          message: /Modifying component props/,
-        },
-      ],
-    },
-    {
-      name: '[Heuristic/Flow] Compiles Flow hook declaration - detects argument mutation',
       filename: 'hooks.js',
       code: normalizeIndent`
         hook useMyHook(a: {key: string}) {
-          a.key = 'value';
           return a;
         }
       `,
-      errors: [
-        {
-          message: /Modifying component props or hook arguments/,
-        },
-      ],
-    },
-    {
-      name: '[Heuristic/Flow] Compiles exported Flow hook declaration - detects argument mutation',
-      filename: 'hooks.js',
-      code: normalizeIndent`
-        export hook useMyHook(a: {key: string}) {
-          a.key = 'value';
-          return a;
-        }
-      `,
-      errors: [
-        {
-          message: /Modifying component props or hook arguments/,
-        },
-      ],
     },
   ],
+  invalid: [],
 };
 
 const eslintTester = new ESLintTesterV8({

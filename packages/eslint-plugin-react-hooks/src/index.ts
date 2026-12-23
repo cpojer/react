@@ -7,12 +7,7 @@
 import type {Linter, Rule} from 'eslint';
 
 import ExhaustiveDeps from './rules/ExhaustiveDeps';
-import {
-  allRules,
-  mapErrorSeverityToESlint,
-  recommendedRules,
-  recommendedLatestRules,
-} from './shared/ReactCompiler';
+import {allRules} from './shared/ReactCompiler';
 import RulesOfHooks from './rules/RulesOfHooks';
 
 function makeDeprecatedRule(version: string): Rule.RuleModule {
@@ -45,31 +40,26 @@ const basicRuleConfigs = {
   'react-hooks/exhaustive-deps': 'warn',
 } as const satisfies Linter.RulesRecord;
 
-const recommendedCompilerRuleConfigs = Object.fromEntries(
-  Object.entries(recommendedRules).map(([name, ruleConfig]) => {
-    return [
-      `react-hooks/${name}` as const,
-      mapErrorSeverityToESlint(ruleConfig.severity),
-    ] as const;
-  }),
-) as Record<`react-hooks/${string}`, Linter.RuleEntry>;
-
-const recommendedLatestCompilerRuleConfigs = Object.fromEntries(
-  Object.entries(recommendedLatestRules).map(([name, ruleConfig]) => {
-    return [
-      `react-hooks/${name}` as const,
-      mapErrorSeverityToESlint(ruleConfig.severity),
-    ] as const;
-  }),
-) as Record<`react-hooks/${string}`, Linter.RuleEntry>;
+function compilerRuleConfigs(includeLatest: boolean): Linter.RulesRecord {
+  const ruleConfigs: Linter.RulesRecord = {};
+  Object.values(allRules).forEach(config => {
+    if (
+      config.preset === 'recommended' ||
+      (includeLatest && config.preset === 'recommended-latest')
+    ) {
+      ruleConfigs[`react-hooks/${config.name}`] = config.severity;
+    }
+  });
+  return ruleConfigs;
+}
 
 const recommendedRuleConfigs: Linter.RulesRecord = {
   ...basicRuleConfigs,
-  ...recommendedCompilerRuleConfigs,
+  ...compilerRuleConfigs(false),
 };
 const recommendedLatestRuleConfigs: Linter.RulesRecord = {
   ...basicRuleConfigs,
-  ...recommendedLatestCompilerRuleConfigs,
+  ...compilerRuleConfigs(true),
 };
 
 const plugins = ['react-hooks'];
@@ -97,7 +87,7 @@ const configs = {
 const plugin = {
   meta: {
     name: 'eslint-plugin-react-hooks',
-    version: '7.0.0',
+    version: '8.0.0-beta.0',
   },
   rules,
   configs,
