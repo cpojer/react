@@ -703,7 +703,7 @@ export class FlowTypeEnv implements ITypeEnv {
   #flowTypes: Map<string, ResolvedType> = new Map();
 
   init(env: Environment, source: string): void {
-    // TODO: use flow-js only for web environments (e.g. playground)
+    // TODO: use flow-js only for web environments
     CompilerError.invariant(env.config.flowTypeProvider != null, {
       reason: 'Expected flowDumpTypes to be defined in environment config',
       loc: GeneratedSource,

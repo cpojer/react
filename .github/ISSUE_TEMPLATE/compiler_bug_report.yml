@@ -17,9 +17,9 @@ body:
   attributes:
     label: Link to repro
     description: |
-      Please provide a repro by either sharing a [Playground link](https://playground.react.dev), or a public GitHub repo so the React team can reproduce the error being reported. Please do not share localhost links!
+      Please share a public link to a minimal reproduction, including the compiler configuration.
     placeholder: |
-      e.g. public GitHub repo, or Playground link
+      e.g. a public GitHub repository
   validations:
     required: true
 - type: textarea
