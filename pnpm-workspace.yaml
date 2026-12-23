@@ -4,7 +4,12 @@ packages:
 optimisticRepeatInstall: true
 linkWorkspacePackages: true
 autoInstallPeers: false
+# ESLint fixtures link the built plugin under build/, outside its workspace.
+publicHoistPattern:
+  - oxc-transform-react
 overrides:
+  # Electron's installer exits before extraction finishes with yauzl 2 on Node 26.
+  extract-zip@2.0.1>yauzl: 3.4.0
   # Preserve the generated stack frame positions used in Flight snapshots.
   "@babel/core@7.24.5>@babel/generator": 7.24.5
   isomorphic-fetch>node-fetch: ^2.6.7

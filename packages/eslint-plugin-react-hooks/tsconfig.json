@@ -6,6 +6,7 @@
     "moduleResolution": "Bundler",
     "lib": ["ES2020", "dom"],
     "sourceMap": false,
+    "typeRoots": ["./node_modules/@types"],
     "types": ["estree-jsx", "node"],
     "downlevelIteration": true,
     "paths": {

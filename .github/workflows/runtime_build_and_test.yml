@@ -914,7 +914,8 @@ jobs:
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Check Playwright version
         id: playwright_version
-        run: echo "playwright_version=$(npm ls @playwright/test | grep @playwright | sed 's/.*@//' | head -1)" >> "$GITHUB_OUTPUT"
+        working-directory: packages/react-devtools-inline
+        run: node -p "'playwright_version=' + require('@playwright/test/package.json').version" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright Browsers for version ${{ steps.playwright_version.outputs.playwright_version }}
         id: cache_playwright_browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -923,7 +924,7 @@ jobs:
           key: playwright-browsers-v6-${{ runner.arch }}-${{ runner.os }}-${{ steps.playwright_version.outputs.playwright_version }}
       - name: Install Playwright Chromium
         if: steps.cache_playwright_browsers.outputs.cache-hit != 'true'
-        run: npx playwright install chromium
+        run: pnpm --dir packages/react-devtools-inline exec playwright install chromium
 
   run_devtools_e2e_tests:
     name: Run React DevTools browser extension e2e tests
@@ -1015,9 +1016,11 @@ jobs:
           fail-on-cache-miss: true
       - name: Check Playwright Chromium version
         id: playwright_chromium
+        working-directory: packages/react-devtools-inline
         run: |
-          echo "executable_path=$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')" >> "$GITHUB_OUTPUT"
-          "$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')" --version
+          executable_path=$(node -p "require('@playwright/test').chromium.executablePath()")
+          "$executable_path" --version
+          echo "executable_path=$executable_path" >> "$GITHUB_OUTPUT"
       - name: Install React DevTools CDT MCP fixture dependencies
         working-directory: packages/react-devtools-cdt-mcp/fixtures/app
         run: yarn install --frozen-lockfile
