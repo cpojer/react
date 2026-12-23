@@ -4,9 +4,12 @@ packages:
 optimisticRepeatInstall: true
 linkWorkspacePackages: true
 autoInstallPeers: false
-# ESLint fixtures link the built plugin under build/, outside its workspace.
+# CI loads built packages from build/, outside their source workspaces.
 publicHoistPattern:
+  - acorn-loose
+  - neo-async
   - oxc-transform-react
+  - webpack-sources
 overrides:
   # Electron's installer exits before extraction finishes with yauzl 2 on Node 26.
   extract-zip@2.0.1>yauzl: 3.4.0
