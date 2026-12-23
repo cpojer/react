@@ -26,7 +26,7 @@
 ## Requirements
 
 - **Node**: Must be installed. Stop and prompt user if missing.
-- **Package Manager**: Use `yarn` only.
+- **Package Manager**: Use `pnpm`. Follow the local package manager for standalone fixtures.
 
 ## Verification
 

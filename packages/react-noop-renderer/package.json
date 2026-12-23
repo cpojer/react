@@ -11,9 +11,9 @@
   },
   "license": "MIT",
   "dependencies": {
-    "react-reconciler": "*",
-    "react-client": "*",
-    "react-server": "*"
+    "react-reconciler": "workspace:*",
+    "react-client": "workspace:*",
+    "react-server": "workspace:*"
   },
   "peerDependencies": {
     "react": "^17.0.0"

@@ -1,6 +1,6 @@
 // This is a generated file. The source files are in react-dom-bindings/src/server/fizz-instruction-set.
 // The build script is at scripts/rollup/generate-inline-fizz-runtime.js.
-// Run `yarn generate-inline-fizz-runtime` to generate.
+// Run `pnpm generate-inline-fizz-runtime` to generate.
 export const markShellTime =
   'requestAnimationFrame(function(){$RT=performance.now()});';
 export const clientRenderBoundary =

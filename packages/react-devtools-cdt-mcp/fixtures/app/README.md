@@ -19,13 +19,14 @@ the fixture runs against React from source — no CDN copy, and
    `build/oss-experimental/`):
 
    ```sh
-   yarn build-for-devtools
+   pnpm build-for-devtools
    ```
 
 2. Start the fixture dev server (bundles the package source + this app):
 
    ```sh
    cd packages/react-devtools-cdt-mcp/fixtures/app
+   yarn install --frozen-lockfile
    yarn start
    ```
 

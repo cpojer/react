@@ -2,8 +2,9 @@
 .*/scripts/bench/.*
 .*/build/.*
 .*/fixtures/.*
-# Any hidden directory
+# Ignore hidden directories except pnpm's virtual store.
 .*/\..*
+!<PROJECT_ROOT>/node_modules/\.pnpm/.*
 
 # These shims are copied into external projects:
 .*/rollup/shims/facebook-www/.*
@@ -18,7 +19,6 @@
 %REACT_RENDERER_FLOW_IGNORES%
 
 [libs]
-./node_modules/fbjs/flow/lib/dev.js
 ./scripts/flow/environment.js
 ./scripts/flow/react-devtools.js
 ./scripts/flow/react-native-host-hooks.js

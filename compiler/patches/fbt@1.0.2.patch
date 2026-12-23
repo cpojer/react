@@ -1,0 +1,6 @@
+diff --git a/lib/FbtReactUtil.js b/lib/FbtReactUtil.js
+--- a/lib/FbtReactUtil.js
++++ b/lib/FbtReactUtil.js
+@@ -19 +19 @@
+-var REACT_ELEMENT_TYPE = typeof Symbol === 'function' && Symbol["for"] && Symbol["for"]('react.element') || 0xeac7;
++var REACT_ELEMENT_TYPE = typeof Symbol === 'function' && Symbol["for"] && Symbol["for"]('react.transitional.element') || 0xeac7;

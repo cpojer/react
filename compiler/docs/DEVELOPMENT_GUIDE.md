@@ -8,13 +8,13 @@ For general compiler development we recommend the following workflow:
 
 ```sh
 # Install dependencies
-yarn
+pnpm install --frozen-lockfile
 
 # build the custom test runner
-yarn snap:build
+pnpm snap:build
 
 # Run the primary tests in watch mode
-yarn snap --watch
+pnpm snap --watch
 ```
 
 `snap` is our custom test runner, which creates "golden" test files that have the expected output for each input fixture, as well as the results of executing a specific input (or sequence of inputs) in both the uncompiled and compiler versions of the input.
@@ -25,11 +25,11 @@ You can compile any file (not just fixtures) using:
 
 ```sh
 # Compile a file and see the output
-yarn snap compile <path>
+pnpm snap compile <path>
 
 # Compile with debug output to see the state after each compiler pass
-# This is an alternative to `yarn snap -d -p <pattern>` when you don't have a fixture file yet
-yarn snap compile --debug <path>
+# This is an alternative to `pnpm snap -d -p <pattern>` when you don't have a fixture file yet
+pnpm snap compile --debug <path>
 ```
 
 ### Minimizing Test Cases
@@ -38,10 +38,10 @@ To reduce a failing test case to its minimal reproduction:
 
 ```sh
 # Minimize a file that causes a compiler error
-yarn snap minimize <path>
+pnpm snap minimize <path>
 
 # Minimize and update the file in-place
-yarn snap minimize --update <path>
+pnpm snap minimize --update <path>
 ```
 
 When contributing changes, we prefer to:

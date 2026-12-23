@@ -48,15 +48,16 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
 
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.node_modules.outputs.cache-hit != 'true'
         with:
           node-version-file: '.nvmrc'
 
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
 
   # ----- BUILD WEIGHTS -----
@@ -120,6 +121,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -129,11 +131,11 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - run: node ./scripts/tasks/flow-ci ${{ matrix.flow_inline_config_shortname }}
 
@@ -146,6 +148,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -155,15 +158,15 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - run: |
-          yarn generate-inline-fizz-runtime
-          git diff --exit-code || (echo "There was a change to the Fizz runtime. Run \`yarn generate-inline-fizz-runtime\` and check in the result." && false)
+          pnpm generate-inline-fizz-runtime
+          git diff --exit-code || (echo "There was a change to the Fizz runtime. Run \`pnpm generate-inline-fizz-runtime\` and check in the result." && false)
 
   # ----- FEATURE FLAGS -----
   flags:
@@ -174,6 +177,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -183,16 +187,16 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
-      - run: yarn flags
+      - run: pnpm flags
 
   # ----- TESTS -----
   test:
-    name: yarn test ${{ matrix.params }} (Shard ${{ matrix.shard }})
+    name: pnpm test ${{ matrix.params }} (Shard ${{ matrix.shard }})
     needs: [runtime_node_modules_cache]
     runs-on: ubuntu-latest
     strategy:
@@ -228,6 +232,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -237,14 +242,14 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - run: node --version
-      - run: yarn test ${{ matrix.params }} --ci --shard=${{ matrix.shard }}
+      - run: pnpm test ${{ matrix.params }} --ci --shard=${{ matrix.shard }}
 
   # Test both channels on PRs and manual runs. On pushes, run the full
   # experimental suite without doubling the number of jobs.
@@ -262,21 +267,22 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node_version }}
-          cache: yarn
-      - run: yarn install --frozen-lockfile
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - name: Test Node compatibility
         if: github.event_name == 'pull_request'
         run: >-
-          yarn test --ci --release-channel=${{ matrix.release_channel }} --env=${{ matrix.env }}
+          pnpm test --ci --release-channel=${{ matrix.release_channel }} --env=${{ matrix.env }}
           --testPathPatterns='Fizz|Flight|ReactDOMFrameScheduling-test|ReactMultiChildText-test|ReactTestUtilsAct-test'
       - name: Test the full runtime
         if: github.event_name != 'pull_request'
-        run: yarn test --ci --release-channel=${{ matrix.release_channel }} --env=${{ matrix.env }}
+        run: pnpm test --ci --release-channel=${{ matrix.release_channel }} --env=${{ matrix.env }}
 
   test_fizz_flight_node20:
     name: Fizz/Flight on Node 20 (${{ matrix.release_channel }}, ${{ matrix.env }})
@@ -290,12 +296,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20.19.0'
-          cache: yarn
-      - run: yarn install --frozen-lockfile
-      - run: yarn test --release-channel=${{ matrix.release_channel }} --env=${{ matrix.env }} --ci --testPathPatterns='Fizz|Flight'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test --release-channel=${{ matrix.release_channel }} --env=${{ matrix.env }} --ci --testPathPatterns='Fizz|Flight'
 
   # Hardcoded to improve parallelism
   test-linter:
@@ -304,6 +311,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -313,28 +321,28 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
       - name: Install runtime dependencies
-        run: yarn install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
-      - run: yarn workspace eslint-plugin-react-hooks test
+      - run: pnpm --filter eslint-plugin-react-hooks test
 
   # ----- BUILD -----
   build_and_lint:
-    name: yarn build and lint
+    name: pnpm build and lint
     needs: [runtime_node_modules_cache, resolve_build_weights]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # yml is dumb. update the --total arg to yarn build if you change the number of workers
+        # yml is dumb. update the --total arg to pnpm build if you change the number of workers
         worker_id: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
         release_channel: [stable, experimental]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      # Java is only needed by `yarn build` (Closure Compiler), so its setup
+      # Java is only needed by `pnpm build` (Closure Compiler), so its setup
       # runs in the background while Node and node_modules are set up.
       - name: Set up Java
         id: setup_java
@@ -343,6 +351,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 11.0.22
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -352,11 +361,11 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       # Pinned once per run by resolve_build_weights so every worker computes
       # the same shard assignment. Absent on a cold start; the build then
@@ -369,14 +378,14 @@ jobs:
       # setup-java's exports (e.g. JAVA_HOME) only apply to steps after this wait.
       - name: Wait for Java setup
         wait: setup_java
-      - run: yarn build --index=${{ matrix.worker_id }} --total=25 --r=${{ matrix.release_channel }} --ci
+      - run: pnpm build --index=${{ matrix.worker_id }} --total=25 --r=${{ matrix.release_channel }} --ci
         env:
           CI: github
           RELEASE_CHANNEL: ${{ matrix.release_channel }}
           NODE_INDEX: ${{ matrix.worker_id }}
           BUILD_SHARD_WEIGHTS: build-weights.json
       - name: Lint build
-        run: yarn lint-build
+        run: pnpm lint-build
       - name: Display structure of build
         run: ls -R build
       - name: Archive build
@@ -387,7 +396,7 @@ jobs:
           if-no-files-found: error
 
   test_build:
-    name: yarn test-build
+    name: pnpm test-build
     needs: [build_and_lint, runtime_node_modules_cache]
     strategy:
       fail-fast: false
@@ -447,7 +456,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -455,20 +464,21 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Display structure of build
         run: ls -R build
       - run: node --version
-      - run: yarn test --build ${{ matrix.test_params }} --shard=${{ matrix.shard }} --ci
+      - run: pnpm test --build ${{ matrix.test_params }} --shard=${{ matrix.shard }} --ci
 
   test_build_devtools:
-    name: yarn test-build (devtools)
+    name: pnpm test-build (devtools)
     needs: [build_and_lint, runtime_node_modules_cache]
     strategy:
       fail-fast: false
@@ -493,7 +503,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -501,17 +511,18 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Display structure of build
         run: ls -R build
       - run: node --version
-      - run: yarn test --build --project=devtools -r=experimental --shard=${{ matrix.shard }} --ci
+      - run: pnpm test --build --project=devtools -r=experimental --shard=${{ matrix.shard }} --ci
 
   process_artifacts_combined:
     name: Process artifacts combined
@@ -534,7 +545,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -542,12 +553,13 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       # Only used to log weight variance; the new measurement is what gets
       # saved, so removed bundles drop out instead of accumulating. Downloads
@@ -623,7 +635,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -631,18 +643,19 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Display structure of build
         run: ls -R build
       - name: Search build artifacts for unminified errors
         run: |
-          yarn extract-errors
+          pnpm extract-errors
           git diff --exit-code || (echo "Found unminified errors. Either update the error codes map or disable error minification for the affected build, if appropriate." && false)
 
   check_release_dependencies:
@@ -662,7 +675,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -670,16 +683,17 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Display structure of build
         run: ls -R build
-      - run: yarn check-release-dependencies
+      - run: pnpm check-release-dependencies
 
   RELEASE_CHANNEL_stable_yarn_test_dom_fixtures:
     name: Check fixtures DOM (stable)
@@ -692,13 +706,14 @@ jobs:
       - name: Ensure clean build directory
         run: rm -rf build
       - name: Restore cached node_modules
+        # This job has its own cache key.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: node_modules
         background: true
         with:
           path: |
             **/node_modules
-          key: fixtures_dom-node_modules-v6-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock', 'fixtures/dom/yarn.lock') }}
+          key: fixtures_dom-node_modules-v6-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'fixtures/dom/yarn.lock') }}
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -710,7 +725,8 @@ jobs:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn --cwd fixtures/dom install --frozen-lockfile
+      - run: yarn install --frozen-lockfile
+        working-directory: fixtures/dom
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Display structure of build
         run: ls -R build
@@ -741,28 +757,31 @@ jobs:
       # That means dependencies of the built packages are not installed.
       # We need to install dependencies of the workroot to fulfill all dependency constraints
       - name: Restore cached node_modules
+        # This job has its own cache key.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: node_modules
         background: true
         with:
           path: |
             **/node_modules
-          key: fixtures_flight-node_modules-v7-${{ matrix.node_version }}-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock', 'fixtures/flight/yarn.lock') }}
+          key: fixtures_flight-node_modules-v7-${{ matrix.node_version }}-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'fixtures/flight/yarn.lock') }}
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           node-version: ${{ matrix.node_version != 'default' && matrix.node_version || '' }}
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
-      - run: yarn --cwd fixtures/flight install --frozen-lockfile
+      - run: yarn install --frozen-lockfile
+        working-directory: fixtures/flight
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Check Playwright version
         id: playwright_version
@@ -824,7 +843,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -832,12 +851,13 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - run: ./scripts/ci/pack_and_store_devtools_artifacts.sh ${{ matrix.browser }}
         env:
@@ -878,6 +898,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
@@ -887,13 +908,14 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Check Playwright version
         id: playwright_version
-        run: echo "playwright_version=$(npm ls @playwright/test | grep @playwright | sed 's/.*@//' | head -1)" >> "$GITHUB_OUTPUT"
+        working-directory: packages/react-devtools-inline
+        run: node -p "'playwright_version=' + require('@playwright/test/package.json').version" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright Browsers for version ${{ steps.playwright_version.outputs.playwright_version }}
         id: cache_playwright_browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -902,7 +924,7 @@ jobs:
           key: playwright-browsers-v6-${{ runner.arch }}-${{ runner.os }}-${{ steps.playwright_version.outputs.playwright_version }}
       - name: Install Playwright Chromium
         if: steps.cache_playwright_browsers.outputs.cache-hit != 'true'
-        run: npx playwright install chromium
+        run: pnpm --dir packages/react-devtools-inline exec playwright install chromium
 
   run_devtools_e2e_tests:
     name: Run React DevTools browser extension e2e tests
@@ -921,7 +943,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -929,12 +951,13 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Restore Playwright Chromium
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -969,7 +992,7 @@ jobs:
         with:
           path: |
             **/node_modules
-          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock') }}
+          key: runtime-node_modules-v10-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
           # Don't use restore-keys here. Otherwise the cache grows indefinitely.
       - name: Restore archived build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -977,12 +1000,13 @@ jobs:
           pattern: _build_*
           path: build
           merge-multiple: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Wait for cached node_modules
         wait: node_modules
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Restore Playwright Chromium
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -992,11 +1016,16 @@ jobs:
           fail-on-cache-miss: true
       - name: Check Playwright Chromium version
         id: playwright_chromium
+        working-directory: packages/react-devtools-inline
         run: |
-          echo "executable_path=$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')" >> "$GITHUB_OUTPUT"
-          "$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')" --version
+          executable_path=$(node -p "require('@playwright/test').chromium.executablePath()")
+          "$executable_path" --version
+          echo "executable_path=$executable_path" >> "$GITHUB_OUTPUT"
+      - name: Install React DevTools CDT MCP fixture dependencies
+        working-directory: packages/react-devtools-cdt-mcp/fixtures/app
+        run: yarn install --frozen-lockfile
       - name: Run React DevTools CDT MCP e2e tests
-        run: yarn --cwd packages/react-devtools-cdt-mcp test:e2e:ci
+        run: pnpm --dir packages/react-devtools-cdt-mcp test:e2e:ci
         env:
           CHROME_EXECUTABLE_PATH: ${{ steps.playwright_chromium.outputs.executable_path }}
       - name: Archive React DevTools CDT MCP e2e logs
@@ -1022,21 +1051,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
       - name: Restore cached node_modules
+        # This job has its own cache key.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: node_modules
         with:
           path: |
             **/node_modules
-          key: runtime-release-node_modules-v6-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'yarn.lock', 'scripts/release/yarn.lock') }}
+          key: runtime-release-node_modules-v6-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'scripts/pnpm-lock.yaml', 'scripts/pnpm-workspace.yaml') }}
       - name: Ensure clean build directory
         run: rm -rf build
-      - run: yarn install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
         if: steps.node_modules.outputs.cache-hit != 'true'
-      - run: yarn --cwd scripts/release install --frozen-lockfile
+      - run: pnpm --filter react-release-script install --frozen-lockfile --ignore-scripts
+        working-directory: scripts
         if: steps.node_modules.outputs.cache-hit != 'true'
       - name: Resolve base commit for comparison
         # Compare against the commit this pull request diverged from, not the

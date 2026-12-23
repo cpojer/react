@@ -115,7 +115,7 @@ function writeConfig(
 # ---------------------------------------------------------------#
 # NOTE: this file is generated.                                  #
 # If you want to edit it, open ./scripts/flow/config/flowconfig. #
-# Then run Yarn for changes to take effect.                      #
+# Then run pnpm flow dom-node for changes to take effect.        #
 # ---------------------------------------------------------------#
   `.trim();
 

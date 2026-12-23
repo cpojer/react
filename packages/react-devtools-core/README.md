@@ -192,12 +192,12 @@ connectToDevTools({host: 'remote.example.com', port: 443, useHttps: true, path: 
 
 Watch for changes made to the backend entry point and rebuild:
 ```sh
-yarn start:backend
+pnpm start:backend
 ```
 
 Watch for changes made to the standalone UI entry point and rebuild:
 ```sh
-yarn start:standalone
+pnpm start:standalone
 ```
 
-Run the standalone UI using `yarn start` in the [`react-devtools`](https://github.com/react/react/tree/main/packages/react-devtools).
+Run the standalone UI using `pnpm start` in the [`react-devtools`](https://github.com/react/react/tree/main/packages/react-devtools).

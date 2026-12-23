@@ -9,7 +9,7 @@
 
 'use strict';
 
-const ESLintTesterV7 = require('eslint-v7').RuleTester;
+const ESLintTesterV7 = require('eslint').RuleTester;
 const ESLintTesterV9 = require('eslint-v9').RuleTester;
 const ReactHooksESLintPlugin = require('eslint-plugin-react-hooks');
 const ReactHooksESLintRule =

@@ -8,9 +8,9 @@
   "scripts": {
     "build": "rimraf dist && tsup",
     "test": "echo 'no tests'",
-    "dev": "concurrently --kill-others -n build,inspect \"yarn run watch\" \"wait-on dist/index.js && yarn run inspect\"",
+    "dev": "concurrently --kill-others -n build,inspect \"pnpm run watch\" \"wait-on dist/index.js && pnpm run inspect\"",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
-    "watch": "yarn build --watch"
+    "watch": "pnpm build --watch"
   },
   "dependencies": {
     "@babel/core": "^7.26.0",

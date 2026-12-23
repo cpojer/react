@@ -35,17 +35,16 @@
     ]
   },
   "scripts": {
-    "build": "yarn run compile",
-    "build:compiler": "yarn workspace babel-plugin-react-compiler build --dts",
+    "build": "pnpm run compile",
+    "build:compiler": "pnpm --filter babel-plugin-react-compiler build --dts",
     "compile": "rimraf dist && concurrently -n server,client \"scripts/build.mjs -t server\" \"scripts/build.mjs -t client\"",
-    "dev": "yarn run package && yarn run install-ext",
+    "dev": "pnpm run package && pnpm run install-ext",
     "install-ext": "code --install-extension react-forgive-0.0.0.vsix",
     "lint": "echo 'no tests'",
-    "package": "rm -f react-forgive-0.0.0.vsix && vsce package --yarn",
-    "postinstall": "cd client && yarn install && cd ../server && yarn install && cd ..",
-    "pretest": "yarn run build:compiler && yarn run compile && yarn run lint",
+    "package": "rm -f react-forgive-0.0.0.vsix && vsce package --no-dependencies",
+    "pretest": "pnpm run build:compiler && pnpm run compile && pnpm run lint",
     "test": "vscode-test",
-    "vscode:prepublish": "yarn run compile",
+    "vscode:prepublish": "pnpm run compile",
     "watch": "scripts/build.mjs --watch"
   },
   "devDependencies": {

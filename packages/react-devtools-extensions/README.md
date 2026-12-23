@@ -18,19 +18,19 @@ DevTools depends on local versions of several NPM packages<sup>1</sup> also in t
 To install all necessary dependencies, run the following command from the root of the repository:
 
 ```sh
-yarn install
+pnpm install
 ```
 
 #### Build from source
 To build dependencies from source, run the following command from the root of the repository:
 ```sh
-yarn build-for-devtools
+pnpm build-for-devtools
 ```
 #### Download from CI
 To use the latest build from CI, run the following commands starting from the root of the repository:
 ```sh
 cd scripts/release
-yarn install
+pnpm --filter react-release-script install --frozen-lockfile --ignore-scripts
 ./download-experimental-build.js
 ```
 ### Build steps
@@ -38,12 +38,12 @@ Once the above packages have been built or downloaded, you can build the extensi
 ```sh
 cd packages/react-devtools-extensions/
 
-yarn build:chrome # => packages/react-devtools-extensions/chrome/build
-yarn run test:chrome # Test Chrome extension
+pnpm build:chrome # => packages/react-devtools-extensions/chrome/build
+pnpm run test:chrome # Test Chrome extension
 
-yarn build:firefox # => packages/react-devtools-extensions/firefox/build
-yarn run test:firefox # Test Firefox extension
+pnpm build:firefox # => packages/react-devtools-extensions/firefox/build
+pnpm run test:firefox # Test Firefox extension
 
-yarn build:edge # => packages/react-devtools-extensions/edge/build
-yarn run test:edge # Test Edge extension
+pnpm build:edge # => packages/react-devtools-extensions/edge/build
+pnpm run test:edge # Test Edge extension
 ```

@@ -103,7 +103,7 @@ async function buildAndTestExtensions() {
     'packages',
     'react-devtools-extensions'
   );
-  const buildExtensionsPromise = exec('yarn build', {
+  const buildExtensionsPromise = exec('pnpm build', {
     cwd: extensionsPackagePath,
   });
 
@@ -122,13 +122,13 @@ async function buildAndTestExtensions() {
   console.log(`  ${chalk.bold.green('cd ' + extensionsPackagePath)}`);
   console.log('');
   console.log(`  ${chalk.dim('# Test Chrome extension')}`);
-  console.log(`  ${chalk.bold.green('yarn test:chrome')}`);
+  console.log(`  ${chalk.bold.green('pnpm test:chrome')}`);
   console.log('');
   console.log(`  ${chalk.dim('# Test Edge extension')}`);
-  console.log(`  ${chalk.bold.green('yarn test:edge')}`);
+  console.log(`  ${chalk.bold.green('pnpm test:edge')}`);
   console.log('');
   console.log(`  ${chalk.dim('# Firefox Chrome extension')}`);
-  console.log(`  ${chalk.bold.green('yarn test:firefox')}`);
+  console.log(`  ${chalk.bold.green('pnpm test:firefox')}`);
 
   await confirmContinue();
 }
@@ -138,7 +138,7 @@ async function buildAndTestStandalonePackage() {
   const corePackageDest = join(corePackagePath, 'dist');
 
   await exec(`rm -rf ${corePackageDest}`);
-  const buildCorePromise = exec('yarn build', {cwd: corePackagePath});
+  const buildCorePromise = exec('pnpm build', {cwd: corePackagePath});
 
   await logger(
     buildCorePromise,
@@ -162,7 +162,7 @@ async function buildAndTestStandalonePackage() {
     `Test the ${chalk.bold('react-devtools-core')} target before continuing:`
   );
   console.log(`  ${chalk.bold.green('cd ' + standalonePackagePath)}`);
-  console.log(`  ${chalk.bold.green('yarn start')}`);
+  console.log(`  ${chalk.bold.green('pnpm start')}`);
   console.log('');
   console.log(
     'The following fixture can be useful for testing Safari integration:'
@@ -181,7 +181,7 @@ async function buildAndTestInlinePackage() {
   const inlinePackageDest = join(inlinePackagePath, 'dist');
 
   await exec(`rm -rf ${inlinePackageDest}`);
-  const buildPromise = exec('yarn build', {cwd: inlinePackagePath});
+  const buildPromise = exec('pnpm build', {cwd: inlinePackagePath});
 
   await logger(
     buildPromise,
@@ -198,14 +198,17 @@ async function buildAndTestInlinePackage() {
   console.log('');
   console.log('Test this build before continuing:');
   console.log(`  ${chalk.bold.green('cd ' + shellPackagePath)}`);
-  console.log(`  ${chalk.bold.green('yarn start')}`);
+  console.log(`  ${chalk.bold.green('pnpm start')}`);
 
   await confirmContinue();
 }
 
 async function downloadLatestReactBuild(currentCommitHash) {
   const releaseScriptPath = join(ROOT_PATH, 'scripts', 'release');
-  const installPromise = exec('yarn install', {cwd: releaseScriptPath});
+  const installPromise = exec(
+    'pnpm --filter react-release-script install --frozen-lockfile --ignore-scripts',
+    {cwd: releaseScriptPath}
+  );
 
   await logger(
     installPromise,

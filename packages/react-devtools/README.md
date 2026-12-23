@@ -7,16 +7,16 @@ This package can be used to debug non-browser-based React applications (e.g. Rea
 ## Installation
 Install the `react-devtools` package. Because this is a development tool, a global install is often the most convenient:
 ```sh
-# Yarn
-yarn global add react-devtools
+# pnpm
+pnpm add --global react-devtools
 
 # NPM
 npm install -g react-devtools
 ```
 
-If you prefer to avoid global installations, you can add `react-devtools` as a project dependency. With Yarn, you can do this by running:
+If you prefer to avoid global installations, you can add `react-devtools` as a project dependency. With pnpm, you can do this by running:
 ```sh
-yarn add --dev react-devtools
+pnpm add --dev react-devtools
 ```
 
 With NPM you can just use [NPX](https://www.npmjs.com/package/npx):
@@ -152,7 +152,7 @@ DevTools depends on local versions of several NPM packages<sup>1</sup> also in t
 #### Build from source
 To build dependencies from source, run the following command from the root of the repository:
 ```sh
-yarn build-for-devtools
+pnpm build-for-devtools
 ```
 #### Download from CI
 To use the latest build from CI, run the following command from the root of the repository:
@@ -163,7 +163,7 @@ To use the latest build from CI, run the following command from the root of the 
 You can test the standalone DevTools by running the following:
 
 * **First, complete the prerequisite steps above! If you don't do it, none of the steps below will work.**
-* Then, run `yarn start:backend` and `yarn start:standalone` in `packages/react-devtools-core`
-* Run `yarn start` in `packages/react-devtools`
+* Then, run `pnpm start:backend` and `pnpm start:standalone` in `packages/react-devtools-core`
+* Run `pnpm start` in `packages/react-devtools`
 * Refresh the app after it has recompiled a change
 * For React Native, copy `react-devtools-core` to its `node_modules` to test your changes.

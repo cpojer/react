@@ -94,7 +94,7 @@ async function main() {
                     `  This project uses prettier to format all JavaScript code.\n`
                   ) +
                   chalk.dim(`    Please run `) +
-                  chalk.reset('yarn prettier-all') +
+                  chalk.reset('pnpm prettier-all') +
                   chalk.dim(
                     ` and add changes to files listed below to your commit:`
                   ) +

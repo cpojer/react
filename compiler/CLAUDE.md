@@ -20,58 +20,58 @@ When modifying the compiler, you MUST read the documentation about that pass in 
 
 ```bash
 # Run all tests
-yarn snap
+pnpm snap
 
 # Run tests matching a pattern
-# Example: yarn snap -p 'error.*'
-yarn snap -p <pattern>
+# Example: pnpm snap -p 'error.*'
+pnpm snap -p <pattern>
 
 # Run a single fixture in debug mode. Use the path relative to the __tests__/fixtures/compiler directory
 # For each step of compilation, outputs the step name and state of the compiled program
-# Example: yarn snap -p simple.js -d
-yarn snap -p <file-basename> -d
+# Example: pnpm snap -p simple.js -d
+pnpm snap -p <file-basename> -d
 
 # Update fixture outputs (also works with -p)
-yarn snap -u
+pnpm snap -u
 ```
 
 ## Linting
 
 ```bash
 # Run lint on the compiler source
-yarn workspace babel-plugin-react-compiler lint
+pnpm --filter babel-plugin-react-compiler lint
 ```
 
 ## Formatting
 
 ```bash
 # Run prettier on all files (from the react root directory, not compiler/)
-yarn prettier-all
+pnpm prettier-all
 ```
 
 ## Compiling Arbitrary Files
 
-Use `yarn snap compile` to compile any file (not just fixtures) with the React Compiler:
+Use `pnpm snap compile` to compile any file (not just fixtures) with the React Compiler:
 
 ```bash
 # Compile a file and see the output
-yarn snap compile <path>
+pnpm snap compile <path>
 
 # Compile with debug logging to see the state after each compiler pass
-# This is an alternative to `yarn snap -d -p <pattern>` when you don't have a fixture file yet
-yarn snap compile --debug <path>
+# This is an alternative to `pnpm snap -d -p <pattern>` when you don't have a fixture file yet
+pnpm snap compile --debug <path>
 ```
 
 ## Minimizing Test Cases
 
-Use `yarn snap minimize` to automatically reduce a failing test case to its minimal reproduction:
+Use `pnpm snap minimize` to automatically reduce a failing test case to its minimal reproduction:
 
 ```bash
 # Minimize a file that causes a compiler error
-yarn snap minimize <path>
+pnpm snap minimize <path>
 
 # Minimize and update the file in-place with the minimized version
-yarn snap minimize --update <path>
+pnpm snap minimize --update <path>
 ```
 
 ## Version Control
@@ -238,7 +238,7 @@ Would enable the `enableJsxOutlining` feature and disable the `enableNameAnonymo
 
 ## Debugging Tips
 
-1. Run `yarn snap -p <fixture>` to see full HIR output with effects
+1. Run `pnpm snap -p <fixture>` to see full HIR output with effects
 2. Look for `@aliasingEffects=` on FunctionExpressions
 3. Look for `Impure`, `Render`, `Capture` effects on instructions
 4. Check the pass ordering in Pipeline.ts to understand when effects are populated vs validated

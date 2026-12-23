@@ -1,4 +1,5 @@
 {
+  "packageManager": "yarn@1.22.22",
   "private": true,
   "name": "react-devtools-cdt-mcp-fixture",
   "version": "0.0.0",

@@ -129,22 +129,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Using modern Node.js that ships with NPM supporting trusted publishing
           node-version-file: '.nvmrc'
-      # scripts/release is the only thing this job actually needs to run —
-      # publish.js and prepare-release-from-ci.js both live there and use its
-      # own node_modules. Cache is owned by this workflow (this is the only
-      # consumer), so on a miss we install and save.
+          package-manager-cache: false
+      # Cache the release CLI and its workspace dependencies separately from
+      # the runtime. Skip the packaging fixture's browser download on install.
       - name: Restore cached scripts/release node_modules
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: release_node_modules
         with:
-          path: scripts/release/node_modules
-          key: release-scripts-node_modules-v1-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'scripts/release/yarn.lock') }}
-      - run: yarn install --frozen-lockfile
-        working-directory: scripts/release
+          path: |
+            scripts/node_modules
+            scripts/release/node_modules
+          key: release-scripts-node_modules-v1-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('.nvmrc', 'scripts/pnpm-lock.yaml', 'scripts/pnpm-workspace.yaml') }}
+      - run: pnpm --filter react-release-script install --frozen-lockfile --ignore-scripts
+        working-directory: scripts
         if: steps.release_node_modules.outputs.cache-hit != 'true'
 
       # ----- stable (semver) — either @latest or @backport -----

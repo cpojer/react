@@ -13,7 +13,7 @@ contextBridge.exposeInMainWorld('api', {
     } catch (err) {
       alert(
         err.toString() +
-          '\n\nDid you run `yarn` and `yarn run build` in packages/react-devtools-core?',
+          '\n\nDid you run `pnpm install` and `pnpm run build` in packages/react-devtools-core?',
       );
     }
     return devtools;

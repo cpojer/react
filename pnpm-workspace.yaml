@@ -1,0 +1,23 @@
+packages:
+  - 'packages/*'
+
+optimisticRepeatInstall: true
+linkWorkspacePackages: true
+autoInstallPeers: false
+# CI loads built packages from build/, outside their source workspaces.
+publicHoistPattern:
+  - acorn-loose
+  - neo-async
+  - oxc-transform-react
+  - webpack-sources
+overrides:
+  # Electron's installer exits before extraction finishes with yauzl 2 on Node 26.
+  extract-zip@2.0.1>yauzl: 3.4.0
+  # Preserve the generated stack frame positions used in Flight snapshots.
+  "@babel/core@7.24.5>@babel/generator": 7.24.5
+  isomorphic-fetch>node-fetch: ^2.6.7
+  sockjs>uuid: ^11.1.1
+
+# DevTools needs Electron's binary download. Other dependency scripts stay blocked.
+onlyBuiltDependencies:
+  - electron@39.8.10

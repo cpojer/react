@@ -38,7 +38,7 @@ function runJest(testFile) {
     );
   }
   const result = spawnSync(
-    'yarn' + extension,
+    'pnpm' + extension,
     [command, testFile, defaultReporter, equivalenceReporter],
     {
       cwd,

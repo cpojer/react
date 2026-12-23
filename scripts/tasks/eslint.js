@@ -13,7 +13,7 @@ const runESLint = require('../eslint');
 async function main() {
   console.log('Linting all files...');
   if (!process.env.CI) {
-    console.log('Hint: run `yarn linc` to only lint changed files.');
+    console.log('Hint: run `pnpm linc` to only lint changed files.');
   }
 
   const {_: paths, ...cliOptions} = minimist(process.argv.slice(2));

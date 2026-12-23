@@ -1,0 +1,8 @@
+packages:
+  - bench
+  - devtools
+  - release
+
+# Local packaging tests launch the Chromium bundled with Puppeteer.
+onlyBuiltDependencies:
+  - puppeteer@1.13.0

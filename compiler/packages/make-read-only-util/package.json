@@ -8,7 +8,7 @@
   "scripts": {
     "build": "rimraf dist && tsup",
     "test": "jest src",
-    "watch": "yarn build --watch"
+    "watch": "pnpm build --watch"
   },
   "dependencies": {
     "invariant": "^2.2.4",
